@@ -1,0 +1,11 @@
+{
+  "project": "PubSubClient",
+  "version": "2.8",
+  "source": "https://github.com/knolleary/pubsubclient/tree/v2.8",
+  "license": "MIT",
+  "files_sha256": {
+    "LICENSE.txt": "b416abfc7294f9279480389e4825463ac71b2b064b892aa7d95abd5d4b6edc63",
+    "PubSubClient.cpp": "c5ab036263d514791b1955fe44aacca103b2eea4ca07cd539bff25dd88cc4ede",
+    "PubSubClient.h": "376ddb9ecda5816dfeff344f8742253d487adc16272455ebe2dfa4c071cdd348"
+  }
+}

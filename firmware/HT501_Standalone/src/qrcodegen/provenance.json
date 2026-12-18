@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/nayuki/QR-Code-generator",
+  "commit": "9a217d443937f60cc56c1458c39a211d7f2d3af5",
+  "license": "MIT (full text in both source files)",
+  "modified": false,
+  "retrieved": "2026-12-09",
+  "files": {
+    "qrcodegen.c": {
+      "url": "https://raw.githubusercontent.com/nayuki/QR-Code-generator/9a217d443937f60cc56c1458c39a211d7f2d3af5/c/qrcodegen.c",
+      "sha256": "6a2b9cc65176f2345dde260c74b6d352627e8a0a6385d086ae0e9c5d0913c70c"
+    },
+    "qrcodegen.h": {
+      "url": "https://raw.githubusercontent.com/nayuki/QR-Code-generator/9a217d443937f60cc56c1458c39a211d7f2d3af5/c/qrcodegen.h",
+      "sha256": "9eb73b8ba0037c86a25979385fd6d21fbfbb89e56853d05ccdcb2d2bb8e00da3"
+    }
+  }
+}

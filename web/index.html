@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102934">
+<title>Nitroid Air</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f7;--paper:#fff;--ink:#122632;--muted:#506472;--line:#d5dde1;--teal:#006e68;--soft:#e6f4f0;--amber:#9b5200;--red:#af3026;--band:#102934;--focus:#116acf;--gap:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;border-radius:2px;accent-color:var(--teal)}
+button,a{touch-action:manipulation;cursor:pointer}
+:disabled{opacity:.62;cursor:default}
+:focus-visible,.switch input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--teal);text-underline-offset:3px}
+svg{display:block;flex-shrink:0}
+h1,h2,p,dl{margin:0}
+h1,h2{line-height:1.22;letter-spacing:-.025em;font-weight:600}
+h2{font-size:22px}
+p+ p{margin-top:8px}
+.shell{width:min(1160px,100% - 72px);margin:auto}
+.topbar,.brand,.top-actions,.top-state,.nav,.section-head,.row,.card-label,.chart-title,.field-head,.tabs,.jump,.feature-head,.feature-foot,.feature-icon{display:flex;align-items:center}
+.topbar{min-height:64px;color:white;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);gap:clamp(24px,5vw,68px);margin-bottom:28px;--focus:#88deff}
+.brand{gap:11px;min-width:0}
+.brand-mark{color:#69e0c3}
+.brand h1{font-size:21px;overflow-wrap:anywhere}
+.top-actions{margin-left:auto;justify-content:flex-end;gap:24px;flex-shrink:0}
+.top-state{gap:8px;font-size:13px;color:#e0e9ec}
+.dot{width:7px;height:7px;border-radius:50%;background:#a8b7bd;display:inline-block;flex-shrink:0}
+.dot.live{background:#5adbab}.dot.bad{background:#ff928b}
+.top-time,.live-label,.reading,.period-caption,.delta-value,.chart-stat,.kv,output{font-variant-numeric:tabular-nums}
+.top-time{margin-left:4px}
+#language-switch{display:flex}
+#language-switch button{min-width:40px;height:36px;border:1px solid #728891;border-radius:0;color:#e0e9ec;background:none;font-size:13px}
+#language-switch button+button{border-left:0}
+#language-switch button[aria-pressed=true]{color:var(--band);background:white;border-color:white;font-weight:650}
+#language-switch button:hover:not([aria-pressed=true]),.nav button:hover{background:#25424e;color:white}
+.nav{align-self:stretch}
+.nav button{border:0;border-radius:0;box-shadow:inset 0 -3px transparent;background:transparent;color:#c5d5dd;font-size:15px;padding:0 18px;align-self:stretch}
+.nav button[aria-selected=true]{box-shadow:inset 0 -3px #66ddbf;background:#1a3844;color:#fff;font-weight:600}
+.nav button:focus-visible{outline-offset:-4px}
+.section-head,.chart-title,.field-head,.feature-head,.feature-foot{justify-content:space-between;gap:12px}
+.section-head{margin:0 0 16px}
+.caption,.live-label,.chart-foot,.footnote,.delta-label,.field small,.switch-text small,.light-preset-info,.metric-note,.trend-copy,.trend-footnote,.period-caption,.intro,.page-subtitle{color:var(--muted);font-size:13px;font-weight:400}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:3px;min-width:0}
+.primary-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);list-style:none;padding:0;margin:0 0 var(--gap)}
+.feature{display:block;color:var(--ink);padding:17px 22px 18px;height:100%;text-decoration:none;--accent:var(--teal);overflow-wrap:anywhere}
+#metric-illuminance{--accent:#b26100}
+.feature:hover{border-color:var(--accent)}
+.feature:hover .feature-link{text-decoration:underline}
+.feature-head{font-size:16px;font-weight:600}
+.feature-icon{gap:9px}.gas-info{margin-top:9px;font-size:12px;color:var(--muted)}.gas-info summary{font-size:13px;font-weight:400}.gas-info p{margin-top:6px}
+.feature-icon svg{color:var(--accent);width:22px;height:22px}
+.feature-link{display:flex;align-items:center;gap:6px;color:var(--teal);font-size:13px;font-weight:500}
+.feature-link svg{width:16px;height:16px}
+.reading{display:flex;align-items:baseline;line-height:1.12;gap:6px;margin:9px 0 3px;flex-wrap:wrap}
+.reading strong{font-size:30px;font-weight:600;letter-spacing:-.035em}
+.reading span{font-size:14px;color:var(--muted)}
+.feature .reading{gap:9px;margin:7px 0 3px}
+.feature .reading strong{font-size:52px;font-weight:550;letter-spacing:-.04em}
+.feature .reading span{font-size:17px}
+.feature .metric-note{min-height:20px}.feature{display:flex;flex-direction:column}.feature .metric-note{flex:1}
+.feature.elevated{--accent:var(--red)}
+.feature.elevated .metric-note{color:var(--red);font-weight:600}
+.scale{margin-top:15px;position:relative;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scale-track{position:relative;height:9px;background:#dfe6ea}
+.scale-track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(2.5% - 2px),white calc(2.5% - 2px) 2.5%)}
+.scale-bar{display:block;width:var(--fill,0%);height:100%;background:var(--accent)}
+.scale-bar:after{content:"";display:block;position:relative;left:100%;top:-3px;height:15px;margin-left:-1px;width:2px;background:var(--ink);z-index:1}
+.scale.empty .scale-bar{visibility:hidden}
+.scale-labels{display:flex;justify-content:space-between;margin-top:4px}
+.scale-labels span{width:0;display:flex;justify-content:center;white-space:nowrap;overflow-wrap:normal}
+.scale-labels span:first-child{justify-content:flex-start}.scale-labels span:last-child{justify-content:flex-end}
+.metric-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden}
+.metric{min-width:0;padding:16px 21px;overflow-wrap:anywhere;border-left:1px solid var(--line)}
+.metric:first-child{border:0}
+.card-label{font-size:14px;font-weight:550;gap:7px}
+.card-label svg{width:18px;height:18px;color:var(--muted)}
+.metric .reading strong{font-size:clamp(24px,2.4vw,30px)}
+.metric .metric-note,.secondary-value{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.metric:not(.stale,.bad) .metric-note:empty{display:none}
+.bad,.bad .metric-note,.feedback.error,.mqtt-status.error{color:var(--red)}
+.stale:not(.bad),.stale .metric-note{color:var(--amber)}
+.trend{display:flex;gap:16px;align-items:center;background:transparent;margin:18px 0 26px;padding:0 0 18px;border-bottom:1px solid #c7d1d6}
+.weather-illustration{color:#477aa5;flex-shrink:0}
+.weather-illustration[data-weather=clearing]{color:var(--amber)}
+.weather-illustration svg{width:40px;height:40px}
+.trend-body{flex:1}
+.trend-title{font-size:15px;font-weight:600}
+.trend-footnote,.trend-copy{font-size:12px}
+.deltas{display:flex;gap:26px}
+.delta-label{font-size:12px}
+.delta-value{font-size:17px;font-weight:600;white-space:nowrap}
+.delta-value span{font-size:12px;color:var(--muted);font-weight:400}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:white;color:var(--teal);border:1px solid #96afb1;text-decoration:none;padding:9px 14px;font-size:14px;font-weight:500;min-height:42px;border-radius:2px;text-align:center;line-height:1.35;max-width:100%}
+.button:hover,.scan-item:hover{background:var(--soft)}
+.button.primary{background:var(--teal);border-color:var(--teal);color:white}
+.button.primary:hover{background:#005750}
+.button.link{background:none;border-color:transparent;padding-left:0}
+.button svg{width:17px;height:17px}
+.history-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.segments{display:flex;max-width:100%;background:white}
+.segments button{font-size:14px;min-height:40px;border:1px solid #b2c0c6;background:white;padding:7px 14px;border-radius:0}
+.segments button+button{margin-left:-1px}
+.segments button:hover{background:#e2ebed}
+.segments button[aria-pressed=true]{background:var(--band);color:white;border-color:var(--band);z-index:1}
+.segments button:focus-visible{z-index:2}
+.custom-range{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:16px}
+.custom-range label{font-size:13px;display:grid;gap:5px;min-width:0}
+.custom-range input{padding:9px;border:1px solid #94a4ae;background:white}
+.chart-grid,.device-grid,.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.chart-card{padding:17px 18px 12px;position:relative;overflow:hidden}
+.chart-card:last-child:nth-child(odd){grid-column:1/-1}
+.chart-title{font-size:15px;font-weight:600;flex-wrap:wrap;gap:5px 12px}
+.chart-title .unit,.chart-stat{font-size:12px;color:var(--muted);font-weight:400}
+.chart-title .unit{margin-left:4px}
+.chart-wrap{position:relative;height:180px;margin-top:7px}
+.chart-wrap canvas{width:100%;height:100%;display:block;outline-offset:-2px;touch-action:pan-y;scroll-margin-block:72px}
+.chart-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);pointer-events:none;text-align:center;padding:20px}
+.chart-tooltip{position:absolute;z-index:3;pointer-events:none;background:var(--band);color:white;border-radius:2px;padding:7px 10px;font-size:12px;white-space:nowrap;max-width:100%}
+.chart-tooltip strong{display:block;font-size:14px;font-weight:600}
+.chart-swatch{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:8px}
+.chart-foot,.footnote{margin:10px 0 0;line-height:1.55}
+.chart-card .chart-foot{font-size:12px}
+.notice{display:flex;gap:10px;align-items:flex-start;border-left:4px solid #a06516;background:#fff2db;color:#694109;padding:13px 16px;font-size:14px;margin-bottom:16px;overflow-wrap:anywhere}
+.notice svg{width:18px;height:18px;margin-top:2px}
+.notice .button{margin-top:8px}
+.notice.info{background:#e4f0f8;border-color:#33709d;color:#285375}
+.notice.error{background:#ffeeeb;color:var(--red);border-color:var(--red)}
+.notice.subtle{background:#e6ecef;border-color:#8fa4af;color:#3f535e}
+#light-alerts{background:#fff3dc;color:#754002;border-color:#b26100}
+.light-alert-list{margin:0;padding-left:16px}
+.settings-grid,.device-grid{align-items:start}
+.device-grid{grid-template-rows:auto auto 1fr}.device-grid>article:first-child{grid-row:span 2}.device-grid>article:nth-child(3){grid-column:1;grid-row:3}.device-grid>article:nth-child(4){grid-column:2;grid-row:2}.device-grid>article:nth-child(5){grid-column:2;grid-row:3}
+.settings-grid>*{min-width:0}
+#panel-settings>.settings-grid{grid-template-rows:auto 1fr}
+#panel-settings>.settings-grid>#settings-form{grid-row:1/3}
+.form-card,.details,.onboarding{padding:24px;scroll-margin-top:16px}
+.form-card h2,.details h2{font-size:19px;margin-bottom:8px}
+.details h2{margin-bottom:17px}
+.intro,.page-subtitle{margin-bottom:20px;font-size:14px}
+.page-subtitle{margin-top:-8px}
+.jump{flex-wrap:wrap;gap:8px 20px;margin-bottom:20px;font-size:14px}
+.jump a{padding:5px 0}
+#ota-form{margin-top:var(--gap)}
+#ota-form .intro{max-width:78ch;margin:12px 0 16px}
+.ota-picker{position:relative;overflow:hidden}
+.ota-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ota-picker:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.ota-picker:has(:disabled){opacity:.6}
+#ota-file-info{overflow-wrap:anywhere;min-width:0}
+#ota-actions{margin-top:16px}
+#ota-code-row{margin-top:16px;align-items:end}
+#ota-code-row .field{margin:0;width:min(100%,235px)}
+#ota-code{font-variant-numeric:tabular-nums;letter-spacing:.18em}
+#ota-timer{font-variant-numeric:tabular-nums}
+#ota-progress{display:block;width:min(100%,480px);height:12px;margin:12px 0 0}
+#ota-message{font-size:14px}
+.field{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:19px}
+.field>label,.field-head label,.switch-text{font-size:14px;font-weight:600}
+.field input:not([type=checkbox],[type=range]),.field select,.mqtt-card textarea{min-width:0;width:100%;border:1px solid #94a4ae;background:#fff;padding:9px 11px;font-size:15px;min-height:44px}
+.field input[readonly]{background:#f4f6f7}
+.field-head output{color:var(--teal);font-weight:600;font-size:15px}
+.range{width:100%;margin:2px 0;height:32px;cursor:pointer}
+.range:disabled{cursor:default}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:19px}
+.switch-text small{display:block;margin-top:3px}
+.switch{position:relative;display:inline-flex;width:46px;height:40px;flex-shrink:0;align-items:center}
+.switch input{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:1}
+.switch span{width:46px;height:26px;background:#627685;border-radius:16px;transition:background .15s}
+.switch span:after{content:"";position:absolute;width:20px;height:20px;left:3px;top:10px;background:white;border-radius:50%;transition:transform .15s}
+.switch input:checked+span{background:var(--teal)}
+.switch input:checked+span:after{transform:translateX(20px)}
+.switch input:disabled+span{opacity:.55}
+.divider{border:0;border-top:1px solid var(--line);margin:22px 0}
+.row{gap:9px;flex-wrap:wrap}
+.scan-list{display:flex;flex-direction:column;margin-bottom:16px;max-height:210px;overflow:auto}
+.scan-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line);padding:11px 12px;border-radius:0;background:#f1f5f6;text-align:left;font-size:14px}
+.scan-item span:first-child,.feedback,.wrap-any,.caption,.mqtt-status,.intro{overflow-wrap:anywhere}
+.scan-item small{white-space:nowrap;color:var(--muted)}
+.feedback{font-size:13px;color:var(--teal);margin-top:10px}
+.feedback:empty{margin:0}
+.kv{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+.kv th,.kv td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere;font-weight:400}
+.kv tr>:last-child{text-align:right}
+.kv tr>:first-child{width:45%}
+.kv thead th{background:#e5ebee;font-weight:600;border-color:#bac8cd}
+.kv tbody th{color:#425762}
+.kv tbody tr:hover{background:#eff4f5}
+.kv tbody td{font-variant-numeric:tabular-nums}
+.mono,.mqtt-topic input,.mqtt-card textarea{font:13px/1.5 ui-monospace,Consolas,monospace}
+.footer{display:flex;justify-content:space-between;gap:12px;margin:32px 0 24px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--band);color:white;border-radius:3px;padding:12px 20px;font-size:14px;z-index:10;overflow-wrap:anywhere}
+.status-pill{display:inline-block;padding:3px 8px;font-size:13px;background:var(--soft);color:var(--teal)}
+.pressure-helper{margin:0 0 22px;padding:14px;border:1px solid var(--line)}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+.pressure-helper .intro{margin:12px 0}
+.pressure-helper-grid,.light-rule-condition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.pressure-helper-grid .field,.light-rule .field,.light-rule .switch-row{margin-bottom:12px}
+.pressure-helper-grid label{font-size:13px}
+.pressure-reference-check,.mqtt-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin:2px 0 0;vertical-align:text-top}
+.light-rules{margin-top:var(--gap)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.light-rule{border-top:1px solid var(--line);background:#f5f8f9;padding:16px;margin:15px 0}
+.light-rule label>select,.light-rule label>input:not([type=checkbox]){margin-top:6px}
+.light-rule .rule-remove{font-size:13px;padding:6px 12px;min-height:38px;color:var(--red)}
+.light-preset-info,#light-rules-live{margin:14px 0}
+.onboarding{margin:0 auto 24px;max-width:670px;border-top:4px solid var(--teal)}
+.onboarding h2{margin-bottom:10px}
+.onboarding .form-card{padding:0;border:0}
+.onboarding #wifi-form>h2,.onboarding #wifi-summary,.onboarding #phone-setup-actions{display:none}
+.hostname-entry,.mqtt-topic{display:flex;align-items:center;gap:8px;min-width:0}
+.hostname-entry span{color:var(--muted)}
+#phone-instructions{margin-top:16px}
+#phone-instructions ol{padding-left:20px;margin:10px 0}
+#phone-instructions li+li{margin-top:8px}
+.network-result a{overflow-wrap:anywhere;white-space:normal;word-break:break-word}
+.mqtt-card textarea{min-height:130px;resize:vertical;font-size:13px}
+.mqtt-card details{margin-bottom:20px}
+.mqtt-card summary{margin-bottom:12px}
+.mqtt-topic .button{flex-shrink:0}
+.mqtt-check{font-size:14px;margin-bottom:20px}
+.mqtt-status{font-size:14px;margin:20px 0 8px}
+@media(max-width:1020px){
+.shell{width:calc(100% - 40px)}.topbar{gap:20px}.top-actions{gap:15px}.top-time{display:none}
+.nav button{padding:0 12px}.metric{padding:14px}.form-card,.details{padding:19px}
+.feature{padding:16px 18px}.deltas{gap:18px}.metric .card-label svg{display:none}
+}
+@media(max-width:860px){
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:5px;margin-bottom:20px}
+.brand{min-height:51px}.brand h1{font-size:19px}.top-actions{grid-area:1/2}
+.nav{grid-column:1/-1}.nav button{min-height:44px;flex:1}
+.primary-readings{gap:12px}.metric-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.metric{grid-column:span 2}.metric:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+.metric:nth-child(4){border-left:0}.metric .reading strong{font-size:25px}
+.trend{gap:12px}.deltas{gap:15px}.trend-body{min-width:0}
+.chart-card{padding:15px 14px 10px}.chart-stat{font-size:11px}
+.settings-grid,.device-grid{grid-template-columns:minmax(0,1fr)}
+.device-grid{grid-template-rows:auto}.device-grid>article:nth-child(n){grid-row:auto;grid-column:auto}
+#panel-settings>.settings-grid{grid-template-rows:auto}
+#panel-settings>.settings-grid>#settings-form{grid-row:auto}
+#panel-settings>.settings-grid>#board-light-form{grid-row:auto}
+}
+@media(max-width:680px){
+:root{--gap:12px}
+.shell{width:calc(100% - 28px)}h2{font-size:20px}
+.brand{gap:7px}.brand-mark svg{width:23px}
+.top-state{gap:6px;font-size:12px}.top-actions{gap:10px}
+#language-switch button{min-width:36px;font-size:12px}
+.nav button{font-size:14px;padding:0 6px}
+.section-head{margin-bottom:12px;gap:8px}.live-label{font-size:12px;text-align:right}
+.primary-readings{gap:8px}.feature{padding:13px 12px}
+.feature-head{font-size:14px;gap:4px}.feature-icon{gap:5px}.feature-icon svg{width:17px;height:17px}
+.feature-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.feature-link svg{width:14px;height:14px}
+.feature .reading{gap:5px;margin-top:10px}.feature .reading strong{font-size:clamp(31px,8.5vw,41px)}
+.feature .reading span{font-size:14px}.metric-note,.feature .metric-note{font-size:12px;line-height:1.35;min-height:17px}
+.scale{font-size:10px;margin-top:13px}.scale-track{height:7px}.scale-track:after{background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),white calc(5% - 2px) 5%)}
+.scale-bar:after{height:13px}.scale-labels span:nth-child(even){visibility:hidden}
+.metric{padding:12px 10px}.card-label{font-size:13px}.reading{gap:4px;margin-top:6px}
+.metric .reading strong{font-size:clamp(20px,5.8vw,25px)}.metric .reading span{font-size:12px}
+.metric .metric-note,.secondary-value{font-size:11px}
+.trend{flex-wrap:wrap;margin:15px 0 21px;gap:10px;padding-bottom:14px}.weather-illustration svg{width:35px;height:35px}
+.trend-body{min-width:68%}.trend-title{font-size:14px}.deltas{width:100%;justify-content:space-between}
+.delta-value{font-size:16px}.delta-label{font-size:11px}
+.chart-grid{grid-template-columns:minmax(0,1fr)}.chart-wrap{height:171px}
+.chart-title{font-size:14px}.chart-foot,.footnote{font-size:12px}
+.button{font-size:14px;padding:9px 12px}
+.history-tools{gap:6px;margin-bottom:12px}.segments{width:100%}.segments button{flex:auto;font-size:13px;padding:7px 4px;white-space:nowrap}
+.period-caption{font-size:12px}.custom-range{gap:10px}.custom-range label,.custom-range .button{width:100%}
+.pressure-helper-grid{grid-template-columns:1fr}
+.form-card,.details,.onboarding{padding:16px}.form-card h2,.details h2{font-size:18px}
+.footer{font-size:11px}.notice{padding:12px}.field input,.field select{font-size:16px}
+.kv th,.kv td{padding:10px 9px}.jump{gap:2px 16px}.light-rule{padding:12px}
+}
+@media(max-width:460px){
+.top-state{font-size:11px;line-height:1.25;max-width:105px}
+.top-actions{gap:8px}.feature .feature-icon svg{display:none}.feature .feature-head{font-size:13px}.feature .reading strong{font-size:30px}
+#export-csv{font-size:12px;min-height:38px;padding:7px 9px;gap:5px}
+#export-csv svg{width:15px}
+.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric,.metric:nth-child(n+4){grid-column:span 1;border-top:1px solid var(--line)}
+.metric:nth-child(-n+2){border-top:0}.metric:nth-child(4){border-left:0}.metric:nth-child(5){border-left:1px solid var(--line)}
+.metric:nth-child(3){border-left:0;grid-column:span 2;display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap}
+.metric:nth-child(3) .reading{margin:0}.metric:nth-child(3) .metric-note{width:100%}
+.metric{padding:10px 12px}.metric .reading strong{font-size:23px}
+.secondary-value{font-size:12px}.metric .card-label{font-size:14px}
+.feature .metric-note{font-size:11px}
+}
+@media(max-width:374px){
+.brand-mark,.top-state #connection-text{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.top-state{gap:0}.nav button{font-size:12px}.nav button{padding:0 3px}
+.segments button{font-size:12px;padding:7px 2px}
+.feature{padding:11px 9px}.feature .reading strong{font-size:26px}.feature .feature-head{font-size:12px}
+.feature-link svg{width:12px}.section-head h2{font-size:18px}
+.metric .reading strong{font-size:20px}.metric .metric-note{font-size:11px}
+.mqtt-topic{flex-wrap:wrap}.form-card,.details{padding:14px}.kv{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10h14a3.5 3.5 0 1 0-3.5-3.5M4 15h19M4 20h10a3 3 0 1 1-3 3"/></svg></div><div><h1 id="device-name">Воздух</h1></div></div>
+  <nav class="nav" role="tablist" aria-label="Разделы"><button role="tab" aria-selected="true" aria-controls="panel-monitor" id="tab-monitor" data-tab="monitor">Наблюдение</button><button role="tab" aria-selected="false" aria-controls="panel-settings" id="tab-settings" data-tab="settings" tabindex="-1">Настройки</button><button role="tab" aria-selected="false" aria-controls="panel-device" id="tab-device" data-tab="device" tabindex="-1">Устройство</button></nav>
+  <div class="top-actions"><div class="top-state" role="status"><span class="dot" id="connection-dot"></span><span id="connection-text">Подключение…</span><span class="top-time" id="top-time"></span></div>
+  <div id="language-switch" role="group" aria-label="Язык интерфейса и экрана">
+   <button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="true" disabled>RU</button>
+   <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false" disabled>EN</button>
+  </div></div>
+ </header>
+ 
+ <div id="connection-notice" class="notice error" hidden><p>Нет связи с прибором. Показания на странице не обновляются. Проверьте питание и подключение к той же сети Wi-Fi.</p></div>
+ <section id="setup-notice" class="card onboarding" aria-labelledby="setup-title" hidden><h2 id="setup-title">Подключим прибор к Wi-Fi</h2><p class="intro">Вы уже на странице прибора. Выберите домашнюю сеть 2,4 ГГц и введите её пароль. Телефон пока оставьте в сети настройки.</p><div id="setup-wifi-slot"></div></section>
+ <div id="network-result" class="notice info network-result" role="status" hidden><div><p id="network-result-text"></p><a id="network-address" class="button" hidden></a></div></div>
+ <div id="clock-notice" class="notice" hidden><div><p>Время прибора ещё не установлено. Новые показания сохраняются, но без календарных отметок. После подключения к интернету часы синхронизируются автоматически.</p><button class="button sync-time">Установить время с телефона</button></div></div>
+ <main>
+ <section id="panel-monitor" role="tabpanel" aria-labelledby="tab-monitor">
+  <div class="section-head"><h2>Показания сейчас</h2><span class="live-label" id="updated-label">Ожидание показаний</span></div>
+  <ul class="primary-readings">
+   <li><a id="metric-co2" class="card feature" href="#chart-co2">
+    <div class="feature-head"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="5" cy="5" r="2"/><circle cx="20" cy="7" r="2"/><circle cx="6" cy="20" r="2"/><path d="m7 7 2 2m6-1 3-1M9 15l-2 3"/></svg>CO₂</span><span class="feature-link"><span>График</span><svg aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 4l9 9M3 13h9V4"/></svg></span></div>
+    <div class="reading"><strong id="value-co2">—</strong><span>ppm</span></div>
+    <div class="metric-note" id="note-co2">Ожидание датчика</div>
+    <div class="scale empty" aria-hidden="true" id="scale-co2"><div class="scale-track"><i class="scale-bar"></i></div><div class="scale-labels"></div></div>
+   </a></li>
+   <li><a id="metric-illuminance" class="card feature" href="#chart-illuminance_lux">
+    <div class="feature-head"><span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="4.8"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Освещённость</span><span class="feature-link"><span>График</span><svg aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 4l9 9M3 13h9V4"/></svg></span></div>
+    <div class="reading"><strong id="value-illuminance">—</strong><span>лк</span></div>
+    <div class="metric-note" id="note-illuminance">Ожидание датчика</div>
+    <div class="scale empty" aria-hidden="true" id="scale-illuminance"><div class="scale-track"><i class="scale-bar"></i></div><div class="scale-labels"></div></div>
+   </a></li>
+  </ul>
+  <div id="light-alerts" class="notice info" aria-live="polite" hidden></div>
+  <div class="card metric-grid">
+   <article class="metric" id="metric-temperature"><div class="card-label">Температура <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 8v10m5-12h3m-3 4h2"/></svg></div><div class="reading"><strong id="value-temperature">—</strong><span>°C</span></div><div class="metric-note" id="note-temperature">Ожидание датчика</div></article>
+   <article class="metric" id="metric-humidity"><div class="card-label">Влажность <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2S5 10 5 14a7 7 0 0 0 14 0c0-4-7-12-7-12Z"/><path d="M9 15a3 3 0 0 0 3 3" stroke-linecap="round"/></svg></div><div class="reading"><strong id="value-humidity">—</strong><span>%</span></div><div class="metric-note" id="note-humidity">Ожидание датчика</div></article>
+   <article class="metric" id="metric-pressure"><div class="card-label">Давление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19a9 9 0 1 1 14 0M12 4v3M5 8l2 2m12-2-2 2M4 14h3m10 0h3m-8 0 4-5"/><circle cx="12" cy="14" r="1.5"/></svg></div><div class="reading"><strong id="value-pressure">—</strong><span>гПа</span></div><div class="secondary-value" id="pressure-mmhg">— мм рт. ст.</div><div class="metric-note" id="note-pressure">Ожидание датчика</div></article>
+   <article class="metric" id="metric-voc_index"><div class="card-label">VOC</div><div class="reading"><strong id="value-voc_index">—</strong><span>индекс</span></div><div class="metric-note" id="note-voc_index">Ожидание датчика</div></article>
+   <article class="metric" id="metric-nox_index"><div class="card-label">NOx</div><div class="reading"><strong id="value-nox_index">—</strong><span>индекс</span></div><div class="metric-note" id="note-nox_index">Ожидание датчика</div></article>
+  </div>
+  <details class="gas-info"><summary>Что означают VOC и NOx?</summary><p class="chart-foot">SGP41: относительные индексы летучих органических веществ (VOC) и оксидов азота (NOx), от 1 до 500. Это не концентрация в ppm.</p></details>
+  <article class="trend"><div class="weather-illustration" id="weather-icon" data-weather="unknown" aria-hidden="true"></div><div class="trend-body"><div class="trend-title" id="weather-title">Набираем историю</div><div class="trend-copy" id="weather-copy">Для первой оценки нужны три часа наблюдений.</div></div><div class="deltas" role="group" aria-label="Изменение давления у прибора"><div><div class="delta-label">За 3 часа</div><div class="delta-value" id="delta-3">— <span>гПа</span></div></div><div><div class="delta-label">За 6 часов</div><div class="delta-value" id="delta-6">— <span>гПа</span></div></div><div><div class="delta-label">За сутки</div><div class="delta-value" id="delta-24">— <span>гПа</span></div></div></div></article>
+  <div class="section-head"><h2>Журнал измерений</h2><a class="button" id="export-csv" href="/api/export.csv" download><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Скачать CSV</a></div>
+  <div class="history-tools"><div class="segments" aria-label="Период графиков"><button data-hours="1" aria-pressed="false">1 ч</button><button data-hours="3" aria-pressed="false">3 ч</button><button data-hours="6" aria-pressed="false">6 ч</button><button data-hours="12" aria-pressed="false">12 ч</button><button data-hours="24" aria-pressed="true">24 ч</button><button data-hours="168" aria-pressed="false">7 дней</button><button data-hours="custom" aria-pressed="false">Период</button></div><span class="period-caption" id="period-caption">Последние 24 часа</span></div>
+  <form id="range-form" class="card custom-range" hidden><label>Начало<input id="date-from" type="datetime-local" required></label><label>Конец<input id="date-to" type="datetime-local" required></label><button class="button primary" type="submit">Показать</button><span id="range-error" class="feedback error" role="status"></span></form>
+  <div id="history-notice" class="notice subtle" hidden><p></p></div>
+  <div class="chart-grid" id="charts"></div>
+  <p class="chart-foot" id="history-sampling-note">CO₂, температура, влажность, давление, VOC и NOx: среднее за минуту. Освещённость: среднее за 30 минут. На больших периодах точки объединяются. Пропуски и перезапуски видны как разрывы линии. Нажмите на график, чтобы увидеть значение. История VOC, NOx и освещённости накапливается после установки этой версии, старые записи не дополняются. История давления и CSV содержат исходные показания у прибора.</p>
+ </section>
+ <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <div class="section-head"><h2>Настройки прибора</h2></div><p class="page-subtitle">Изменения сохраняются в приборе и остаются после выключения.</p>
+  <div class="jump"><a href="#settings-form">Экран и время</a><a href="#wifi-form">Wi-Fi</a><a href="#board-light-form">Нижняя подсветка</a><a href="#light-rules-form">Подсказки по освещению</a><a href="#mqtt-form">MQTT</a><a href="#ota-form">Обновление прошивки</a></div>
+  <div class="settings-grid">
+   <form class="card form-card" id="settings-form"><h2>Экран и время</h2><p class="intro">Экран можно погасить. Измерения и запись истории продолжатся.</p>
+    <div class="switch-row"><div class="switch-text">Экран включён<small>Это управление экраном, а не питанием прибора.</small></div><label class="switch"><input id="screen-on" type="checkbox" checked aria-label="Экран включён"><span></span></label></div>
+    <div class="field"><label for="distance-mode">Режим дальномера и экрана</label><select id="distance-mode"><option value="1">1 · Дальномер выключен, автояркость</option><option value="2">2 · Только расстояние, автояркость</option><option value="3" selected>3 · Экран проходом руки, автояркость</option><option value="4">4 · Экран проходом, ручная яркость</option></select><small id="mode-caption" aria-live="polite">Загружаем режим…</small></div>
+    <div class="field"><div class="field-head"><label for="brightness">Ручная яркость</label><output id="brightness-value" for="brightness">40 %</output></div><input class="range" id="brightness" type="range" min="1" max="100" value="40"><small id="auto-caption" aria-live="polite">Загружаем состояние экрана…</small></div>
+    <div class="field"><div class="field-head"><label for="auto-min-brightness">Минимум автояркости</label><output id="auto-min-value" for="auto-min-brightness">1 %</output></div><input class="range" id="auto-min-brightness" type="range" min="1" max="100" value="1" disabled><small>Нижний предел в темноте (до 1 лк). Переход плавный.</small></div>
+    <div class="field"><label for="pressure-unit">Давление на экране прибора</label><select id="pressure-unit"><option value="hpa">гПа</option><option value="mmhg">мм рт. ст.</option></select><small>На экране показывается одна единица. Здесь, в наблюдении, остаются обе.</small></div>
+    <div class="field"><label class="pressure-reference-check" for="pressure-reference"><input type="checkbox" id="pressure-reference"><span>Включить поправку по высоте над уровнем моря</span></label><small>Выбор действует на текущее показание в браузере и на экране прибора. История и изменение давления остаются исходными.</small></div>
+    <div class="field"><label for="pressure-altitude-m">Высота прибора над уровнем моря, м</label><input id="pressure-altitude-m" type="number" min="-500" max="5000" step="0.1" value="0" required><small>От −500 до 5000 м. Приведение к уровню моря: расчёт по стандартной атмосфере, приблизительно. Нужна высота самого прибора, включая этаж.</small></div>
+    <details id="pressure-floor-helper" class="pressure-helper"><summary>Рассчитать по этажу</summary><p class="intro">Помощник подставит высоту прибора. Эти четыре поля отдельно не сохраняются. Высоту земли над уровнем моря нужно узнать для своего здания.</p><div class="pressure-helper-grid">
+     <div class="field"><label for="pressure-ground-m">Высота земли над уровнем моря, м</label><input id="pressure-ground-m" type="text" inputmode="decimal" autocomplete="off" placeholder="Укажите известную высоту"></div>
+     <div class="field"><label for="pressure-floor">Этаж</label><input id="pressure-floor" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
+     <div class="field"><label for="pressure-floor-height-m">Высота этажа, м</label><input id="pressure-floor-height-m" type="text" inputmode="decimal" value="3" autocomplete="off"></div>
+     <div class="field"><label for="pressure-above-floor-m">Прибор над полом, м</label><input id="pressure-above-floor-m" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+    </div><button class="button" id="pressure-calculate" type="button">Подставить высоту</button><p class="feedback" id="pressure-calculator-feedback" role="status"></p><p class="chart-foot">Земля + (этаж − 1) × высота этажа + высота над полом. После расчёта нажмите «Сохранить настройки».</p></details>
+    <hr class="divider"><div class="field"><label for="input-name">Название прибора</label><input id="input-name" type="text" maxlength="32" autocomplete="off" placeholder="Например, спальня" required><small>До 16 русских или 32 латинских букв.</small></div>
+    <div class="field"><label for="input-hostname">Адрес в домашней сети</label><div class="hostname-entry"><input id="input-hostname" type="text" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nitroid-air" aria-describedby="hostname-help" required><span>.local</span></div><small id="hostname-help">Например, air-bedroom. От 1 до 31 латинских букв, цифр и дефисов внутри имени. Для разных приборов задайте разные адреса.</small></div>
+    <div class="field"><label for="timezone">Часовой пояс</label><select id="timezone"><option value="120">UTC+2 · Калининград</option><option value="180">UTC+3 · Москва</option><option value="240" selected>UTC+4 · Самара, Саратов</option><option value="300">UTC+5 · Екатеринбург</option><option value="360">UTC+6 · Омск</option><option value="420">UTC+7 · Красноярск</option><option value="480">UTC+8 · Иркутск</option><option value="540">UTC+9 · Якутск</option><option value="600">UTC+10 · Владивосток</option><option value="660">UTC+11 · Магадан</option><option value="720">UTC+12 · Камчатка</option><option value="0">UTC · Всемирное время</option></select><small>Используется для времени на графиках.</small></div>
+    <button class="button primary" id="save-settings" type="submit">Сохранить настройки</button><p class="feedback" id="settings-feedback" role="status"></p>
+    <hr class="divider"><div class="field"><label>Синхронизация времени</label><small>При доступе к интернету часы устанавливаются автоматически. Если его нет, можно взять время с этого телефона или компьютера.</small></div><button class="button sync-time" type="button">Установить время с телефона</button>
+    <hr class="divider"><div class="field"><label>Перенесли прибор?</label><small>Высота тоже влияет на давление. После переноса на другой этаж начните наблюдение заново, чтобы перепад высоты не выглядел как изменение погоды. История измерений сохранится.</small></div><button class="button" id="reset-trend" type="button">Начать наблюдение давления заново</button><p class="feedback" id="trend-feedback" role="status"></p>
+   </form>
+   <div id="wifi-home"><form class="card form-card" id="wifi-form"><h2>Домашний Wi-Fi</h2><p class="intro" id="wifi-summary">Выберите сеть или введите её название.</p>
+    <div class="row"><button type="button" class="button" id="scan-wifi">Найти сети</button><span id="scan-status" class="caption" role="status"></span></div><div class="scan-list" id="scan-list" style="margin-top:14px"></div>
+    <div class="field"><label for="wifi-ssid">Название сети</label><input id="wifi-ssid" type="text" maxlength="32" autocomplete="off" required placeholder="Имя вашей сети"><small>ESP32-C3 подключается к сетям 2,4 ГГц.</small></div>
+    <div class="field"><label for="wifi-password">Пароль</label><input id="wifi-password" type="password" maxlength="63" autocomplete="new-password" placeholder="Пароль сети"><small>Для открытой сети оставьте пустым.</small></div>
+    <button type="submit" id="connect-wifi" class="button primary">Подключить прибор</button><p id="wifi-feedback" class="feedback" role="status"></p>
+    <hr class="divider"><p class="caption" id="wifi-help">После подключения откройте адрес прибора в той же домашней сети. Пароль Wi-Fi обратно не отображается.</p><a id="local-address" class="button wrap-any" hidden>Открыть прибор в домашней сети</a>
+    <div id="phone-setup-actions"><hr class="divider"><button type="button" class="button" id="phone-setup">Подключить с телефона</button><p class="feedback" id="phone-setup-feedback" role="status"></p></div>
+    <div id="phone-instructions" class="caption" hidden><strong>Настройка с телефона</strong><ol><li>Откройте Wi-Fi на телефоне и выберите <strong id="phone-setup-ssid" class="wrap-any">сеть с экрана прибора</strong>. Пароль показан на экране прибора.</li><li>Если телефон сообщает «Без интернета», оставайтесь в этой сети.</li><li>Откройте в браузере <a href="http://192.168.4.1/">http://192.168.4.1/</a> и укажите домашний Wi-Fi.</li></ol></div>
+   </form></div>
+   <form class="card form-card" id="board-light-form"><h2>Нижняя подсветка</h2><p class="intro">Свой цвет или индикация CO₂. Яркость задаётся отдельно от экрана; его выключение подсветку не гасит. Изменения применяются кнопкой сохранения.</p>
+    <fieldset id="board-light-editor" disabled style="border:0;padding:0;margin:0;min-width:0">
+     <div class="switch-row"><div class="switch-text">Подсветка включена</div><label class="switch"><input id="board-light-on" type="checkbox" aria-label="Нижняя подсветка включена"><span></span></label></div>
+     <div class="field"><label for="board-light-mode">Режим подсветки</label><select id="board-light-mode"><option value="manual">Свой цвет / ночник</option><option value="co2">Индикатор CO₂</option></select><small id="board-light-mode-help">Выбранный цвет сохраняется при смене режима.</small></div>
+     <div class="field" id="board-light-color-field"><label for="board-light-color">Цвет</label><input id="board-light-color" type="color" value="#2080ff" style="width:100%;height:42px"></div>
+     <div class="field"><div class="field-head"><label for="board-light-brightness">Яркость подсветки</label><output id="board-light-value" for="board-light-brightness">15 %</output></div><input class="range" id="board-light-brightness" type="range" min="1" max="100" value="15"></div>
+     <button class="button primary" id="save-board-light" type="submit">Сохранить подсветку</button>
+    </fieldset><p class="caption" id="board-light-live" aria-live="polite"></p><p class="feedback" id="board-light-feedback" role="status">Загружаем настройки подсветки…</p>
+   </form>
+  </div>
+  <form class="card form-card light-rules mqtt-card" id="mqtt-form" autocomplete="off"><h2>MQTT</h2><p class="intro">Прибор отправляет показания на ваш MQTT-сервер в формате JSON. Управление доступно только в локальной сети.</p>
+   <fieldset id="mqtt-editor" disabled>
+    <div class="switch-row"><div class="switch-text">Публиковать показания</div><label class="switch"><input id="mqtt-enabled" type="checkbox" aria-label="Публиковать показания по MQTT"><span></span></label></div>
+    <div class="settings-grid">
+     <div><div class="field"><label for="mqtt-host">Сервер</label><input id="mqtt-host" type="text" maxlength="127" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mqtt.example.org"><small>Имя или IP-адрес. Без mqtt://, порта и пути.</small></div>
+      <div class="field"><label for="mqtt-port">Порт</label><input id="mqtt-port" type="number" min="1" max="65535" step="1" value="8883" required></div>
+      <div class="switch-row"><div class="switch-text">Шифрование TLS<small>Проверяем сертификат сервера. Для TLS нужны верные часы прибора.</small></div><label class="switch"><input id="mqtt-tls" type="checkbox" checked aria-label="Шифрование MQTT TLS"><span></span></label></div>
+      <p class="caption" id="mqtt-tls-note">Обычно TLS использует порт 8883, без TLS используют 1883.</p>
+     </div>
+     <div><div class="field"><label for="mqtt-username">Пользователь</label><input id="mqtt-username" type="text" maxlength="63" autocomplete="off" autocapitalize="none" spellcheck="false"><small>Если сервер требует авторизацию. До 63 байт UTF-8.</small></div>
+      <div class="field"><label for="mqtt-password">Пароль сервера</label><input id="mqtt-password" type="password" maxlength="127" autocomplete="new-password" aria-describedby="mqtt-password-help"><small id="mqtt-password-help">Пустое поле оставляет сохранённый пароль. До 127 байт UTF-8.</small></div>
+      <label class="mqtt-check"><input id="mqtt-clear-password" type="checkbox">Удалить сохранённый пароль</label>
+     </div>
+     <div class="field"><label for="mqtt-prefix">Префикс тем</label><input id="mqtt-prefix" type="text" maxlength="95" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nitroid-air/ID" required><small>Латинские буквы, цифры, дефис, подчёркивание и / между непустыми уровнями. До 95 символов.</small></div>
+     <div class="field"><label for="mqtt-interval">Публиковать раз в … секунд</label><input id="mqtt-interval" type="number" min="5" max="3600" step="1" value="30" required><small>От 5 до 3600 секунд.</small></div>
+    </div>
+    <details><summary>Корневой сертификат сервера</summary><div class="field"><label for="mqtt-ca">CA-сертификат в PEM</label><textarea id="mqtt-ca" rows="6" maxlength="4095" spellcheck="false" autocomplete="off" placeholder="-----BEGIN CERTIFICATE-----"></textarea><small>Пустое поле: встроенный ISRG Root X1 для Let’s Encrypt. Для другого центра сертификации вставьте его корневой CA-сертификат, до 4095 байт. Приватный ключ сюда не нужен.</small></div></details>
+    <button class="button primary" id="save-mqtt" type="submit">Сохранить MQTT</button>
+   </fieldset>
+   <p class="feedback" id="mqtt-feedback" role="status">Загружаем настройки MQTT…</p><button class="button" id="mqtt-retry" type="button" hidden>Повторить загрузку</button>
+   <p class="mqtt-status" id="mqtt-status" aria-live="polite">Состояние пока неизвестно.</p><p class="caption" id="mqtt-last-publish"></p>
+   <div class="settings-grid"><div class="field"><label for="mqtt-state-topic">Тема с показаниями</label><div class="mqtt-topic"><input id="mqtt-state-topic" type="text" readonly autocomplete="off" value=""><button type="button" class="button" data-mqtt-copy="mqtt-state-topic" disabled>Копировать</button></div></div><div class="field"><label for="mqtt-availability-topic">Тема доступности</label><div class="mqtt-topic"><input id="mqtt-availability-topic" type="text" readonly autocomplete="off" value=""><button type="button" class="button" data-mqtt-copy="mqtt-availability-topic" disabled>Копировать</button></div></div></div>
+   <p class="caption">Это темы сохранённых настроек. Форма открыта по HTTP в локальной сети: вводите пароль только в своей доверенной сети. TLS защищает соединение прибора с MQTT-сервером.</p>
+  </form>
+  <form class="card form-card light-rules" id="light-rules-form"><h2>Подсказки по освещению</h2><p class="intro">Выберите готовый порог или задайте свой текст. Подсказка появляется после 5 секунд устойчивого условия; небольшие колебания света её не переключают.</p>
+   <fieldset id="light-rules-editor" disabled>
+    <div class="switch-row"><div class="switch-text">Показывать подсказки<small>Общий выключатель. Каждое правило можно отключить отдельно.</small></div><label class="switch"><input id="light-rules-enabled" type="checkbox" aria-label="Показывать подсказки"><span></span></label></div>
+    <p id="light-rules-live" class="caption" aria-live="polite">Ждём показания света…</p>
+    <div class="row"><button type="button" class="button" data-light-preset="room">Комната · ниже 150 лк</button><button type="button" class="button" data-light-preset="study">Учёба · ниже 300 лк</button><button type="button" class="button" data-light-preset="reading">Чтение и письмо · ниже 500 лк</button></div>
+    <p class="light-preset-info">150 лк для комнаты относятся к полу (<a href="https://77.rospotrebnadzor.ru/index.php/press-centr/press-relizy/15146-gigienicheskie-trebovaniya-k-osveshcheniyu-zhilykh-pomeshchenij-27-02-2026" target="_blank" rel="noopener">источник</a>), 300 лк для учёбы — к рабочей поверхности (<a href="https://86.rospotrebnadzor.ru/news/s-nachalom-uchebnogo-goda-nastraivaem-son,-osanku-i-rabochee-mesto-shkolnika.html" target="_blank" rel="noopener">источник</a>). 500 лк — наш ориентир для чтения и письма. Для работы за ПК справочный диапазон — 75–300 лк; свой порог можно задать ниже (<a href="https://www.ccohs.ca/oshanswers/ergonomics/lighting/lighting_survey.html?wbdisable=true" target="_blank" rel="noopener">CCOHS</a>).</p>
+    <p class="notice subtle">На верхней панели датчик установлен сенсором вверх. На странице тетради может быть светлее или темнее. Подберите порог для места, где стоит прибор.</p>
+    <div id="light-rule-list"></div><p id="light-rules-empty" class="caption">Правил пока нет. Без правил подсказки не появляются.</p>
+    <div class="row"><button type="button" class="button" id="light-rule-add">+ Добавить правило</button><span class="caption" id="light-rule-count">0 из 6</span></div>
+    <div class="row" style="margin-top:18px"><button type="submit" class="button primary" id="save-light-rules">Сохранить подсказки</button></div>
+   </fieldset><p class="feedback" id="light-rules-feedback" role="status"></p>
+  </form>
+  <form class="card form-card" id="ota-form" aria-labelledby="ota-heading" autocomplete="off">
+   <h2 id="ota-heading">Обновление прошивки</h2>
+   <p class="caption"><span>Установленная версия</span> <strong id="ota-version">—</strong></p>
+   <p class="intro" id="ota-help">В домашней сети Wi-Fi выберите подписанный файл <code>nitroid-air-ota.bin</code>. Сохраните изменения в других настройках. После установки прибор перезапустится.</p>
+   <div class="row"><label class="button ota-picker">Выбрать файл<input type="file" id="ota-file" accept=".bin,application/octet-stream" aria-describedby="ota-help ota-file-info"></label><span class="caption" id="ota-file-info"></span></div>
+   <div class="row" id="ota-actions" hidden><button class="button" type="button" id="ota-request">Показать код на приборе</button><span class="caption" id="ota-timer" role="timer"></span></div>
+   <div class="row" id="ota-code-row" hidden>
+    <div class="field"><label for="ota-code">6 цифр с экрана прибора</label><input id="ota-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" spellcheck="false" aria-describedby="ota-timer" disabled required></div>
+    <button class="button primary" id="ota-install" type="submit" disabled>Установить обновление</button>
+   </div>
+   <progress id="ota-progress" max="100" aria-label="Передача прошивки" hidden></progress>
+   <p class="feedback" id="ota-message" role="status" tabindex="-1"></p>
+  </form>
+ </section>
+ <section id="panel-device" role="tabpanel" aria-labelledby="tab-device" hidden>
+  <div class="section-head"><h2>Устройство</h2></div><p class="page-subtitle">Подключение, память и состояние датчиков.</p>
+  <div class="device-grid"><article class="card details"><h2 id="device-info-heading">Подключение и работа</h2><table class="kv" aria-labelledby="device-info-heading"><thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead><tbody id="device-info"></tbody></table></article><article class="card details"><h2 id="history-info-heading">История измерений</h2><table class="kv" aria-labelledby="history-info-heading"><thead><tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr></thead><tbody id="history-info"></tbody></table><p class="footnote">Записи без времени не отображаются на календарном графике. Полная выгрузка включает всю сохранённую историю, в том числе такие записи.</p><a class="button" id="export-all-csv" href="/api/export.csv?all=1" download style="margin-top:15px">Выгрузить все записи, включая без времени</a></article><article class="card details"><h2 id="sensor-info-heading">Диагностика датчиков</h2><table class="kv" aria-labelledby="sensor-info-heading"><thead><tr><th scope="col">Показатель</th><th scope="col">Состояние</th></tr></thead><tbody id="sensor-info"></tbody></table><p class="footnote">RAW — служебный ответ S8. При ошибке он не считается измерением CO₂.</p></article><article class="card details" id="distance-card"><h2>Расстояние · VL53L0X</h2><div class="reading"><strong id="distance-value">—</strong></div><p class="metric-note" id="distance-note" aria-live="polite">Ждём датчик расстояния…</p><p class="footnote">Дальномер работает согласно выбранному режиму. Выбор режима доступен в настройках.</p><p class="caption" id="apds-diagnostic">APDS-9960: нет данных.</p></article><article class="card details"><h2>Управление прибором</h2><p class="intro">Клавиша питания на корпусе отключает прибор. Через эту страницу можно погасить экран, сохранив измерения и связь.</p><p class="footnote">Выберите один из четырёх режимов в настройках. Для ручной яркости предусмотрен режим 4. Нижняя подсветка управляется отдельно.</p></article></div>
+ </section>
+ </main>
+ <footer class="footer"><span>Nitroid Air</span><span id="footer-timezone">Время: UTC+4</span></footer>
+</div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const english={
+ "Обновление прошивки": "Firmware update",
+ "Установленная версия": "Installed version",
+ "В домашней сети Wi-Fi выберите подписанный файл": "On your home Wi-Fi, select the signed file",
+ ". Сохраните изменения в других настройках. После установки прибор перезапустится.": ". Save any pending changes in other settings. The monitor will restart after installation.",
+ "Выбрать файл": "Choose file",
+ "Показать код на приборе": "Show code on monitor",
+ "Запросить новый код": "Request new code",
+ "6 цифр с экрана прибора": "6 digits from the display",
+ "Установить обновление": "Install update",
+ "Передача прошивки": "Firmware transfer",
+ "По изменению давления за 3 часа": "Based on the 3-hour pressure change",
+ "График": "Chart",
+ "Параметр": "Parameter",
+ "Значение": "Value",
+ "Показатель": "Reading",
+ "Состояние": "Status",
+ "Что означают VOC и NOx?": "What do VOC and NOx mean?",
+ "Ниже 800 ppm": "Below 800 ppm",
+ "Пора проветрить": "Time to air the room",
+ "На верхней панели": "At the top sensor",
+
+ "Воздух · домашний монитор": "Air · Home monitor",
+ "Воздух": "Air",
+ "Домашний монитор": "Home air monitor",
+ "Подключение…": "Connecting…",
+ "Наблюдение": "Dashboard",
+ "Настройки": "Settings",
+ "Устройство": "Device",
+ "Нет связи с прибором. Показания на странице не обновляются. Проверьте питание и подключение к той же сети Wi-Fi.": "The monitor is offline. Readings are no longer updating. Check the power and make sure you are on the same Wi-Fi network.",
+ "Подключим прибор к Wi-Fi": "Connect your monitor to Wi-Fi",
+ "Вы уже на странице прибора. Выберите домашнюю сеть 2,4 ГГц и введите её пароль. Телефон пока оставьте в сети настройки.": "Choose your 2.4 GHz home network and enter its password. Keep your phone on the setup network for now.",
+ "Время прибора ещё не установлено. Новые показания сохраняются, но без календарных отметок. После подключения к интернету часы синхронизируются автоматически.": "The clock is not set yet. The monitor saves readings without timestamps until it can sync over the internet.",
+ "Установить время с телефона": "Use this device’s time",
+ "Показания сейчас": "Current readings",
+ "Ожидание показаний": "Waiting for readings",
+ "Углекислый газ": "Carbon dioxide",
+ "Ожидание датчика": "Waiting for sensor",
+ "Температура": "Temperature",
+ "Влажность": "Humidity",
+ "Давление": "Pressure",
+ "гПа": "hPa",
+ "— мм рт. ст.": "— mmHg",
+ "индекс": "index",
+ "SGP41: относительные индексы летучих органических веществ (VOC) и оксидов азота (NOx), от 1 до 500. Это не концентрация в ppm.": "The SGP41 measures changes in volatile organic compounds (VOC) and nitrogen oxides (NOx) on a scale from 1 to 500. These indices have no ppm equivalent.",
+ "Изменение давления у прибора": "Pressure trend at the monitor",
+ "Набираем историю": "Collecting readings",
+ "Для первой оценки нужны три часа наблюдений.": "The first estimate takes three hours of readings.",
+ "Ориентир, а не полноценный прогноз погоды.": "This estimate uses pressure trends alone.",
+ "За 3 часа": "Last 3 hours",
+ "За 6 часов": "Last 6 hours",
+ "За сутки": "Last 24 hours",
+ "Журнал измерений": "Reading history",
+ "Скачать CSV": "Download CSV",
+ "1 ч": "1 h",
+ "3 ч": "3 h",
+ "6 ч": "6 h",
+ "12 ч": "12 h",
+ "24 ч": "24 h",
+ "7 дней": "7 days",
+ "Период": "Custom",
+ "Последние 24 часа": "Last 24 hours",
+ "Начало": "From",
+ "Конец": "To",
+ "Показать": "Show",
+ "CO₂, температура, влажность, давление, VOC и NOx: среднее за минуту. Освещённость: среднее за 30 минут. На больших периодах точки объединяются. Пропуски и перезапуски видны как разрывы линии. Нажмите на график, чтобы увидеть значение. История VOC, NOx и освещённости накапливается после установки этой версии, старые записи не дополняются. История давления и CSV содержат исходные показания у прибора.": "CO₂, temperature, humidity, pressure, VOC and NOx are averaged over one minute. Illuminance is averaged over 30 minutes. Longer ranges group readings together. Gaps in the lines mark missing readings and restarts. Tap a chart to see a value. VOC, NOx and illuminance history starts with this firmware version. Earlier entries have no data for those fields. Pressure history and CSV files use the pressure measured at the monitor.",
+ "Настройки прибора": "Preferences",
+ "Изменения сохраняются в приборе и остаются после выключения.": "The monitor keeps your settings when you turn it off.",
+ "Экран и время": "Display and time",
+ "Экран можно погасить. Измерения и запись истории продолжатся.": "The monitor keeps measuring and logging while the screen is off.",
+ "Экран включён": "Display on",
+ "Это управление экраном, а не питанием прибора.": "This controls only the screen. The monitor stays powered.",
+ "Режим дальномера и экрана": "Distance sensor and display",
+ "1 · Дальномер выключен, автояркость": "1 · Sensor off, auto brightness",
+ "2 · Только расстояние, автояркость": "2 · Distance only, auto brightness",
+ "3 · Экран проходом руки, автояркость": "3 · Wave to toggle, auto brightness",
+ "4 · Экран проходом, ручная яркость": "4 · Wave to toggle, manual brightness",
+ "Загружаем режим…": "Loading mode…",
+ "Ручная яркость": "Manual brightness",
+ "Загружаем состояние экрана…": "Loading display status…",
+ "Минимум автояркости": "Minimum auto brightness",
+ "Нижний предел в темноте (до 1 лк). Переход плавный.": "The display gradually dims to this level in the dark (up to 1 lx).",
+ "Давление на экране прибора": "Pressure unit on the display",
+ "мм рт. ст.": "mmHg",
+ "На экране показывается одна единица. Здесь, в наблюдении, остаются обе.": "The monitor shows one unit. The dashboard shows both.",
+ "Включить поправку по высоте над уровнем моря": "Adjust pressure to sea level",
+ "Выбор действует на текущее показание в браузере и на экране прибора. История и изменение давления остаются исходными.": "This affects current readings in the browser and on the monitor. History and trends use the original pressure readings.",
+ "Высота прибора над уровнем моря, м": "Monitor elevation above sea level, m",
+ "От −500 до 5000 м. Приведение к уровню моря: расчёт по стандартной атмосфере, приблизительно. Нужна высота самого прибора, включая этаж.": "Enter −500 to 5000 m, including the height of your floor. The conversion estimates sea-level pressure using the standard atmosphere.",
+ "Рассчитать по этажу": "Calculate from floor number",
+ "Помощник подставит высоту прибора. Эти четыре поля отдельно не сохраняются. Высоту земли над уровнем моря нужно узнать для своего здания.": "This calculator fills in the monitor elevation. The four inputs below are not saved separately. Look up the ground elevation at your building.",
+ "Высота земли над уровнем моря, м": "Ground elevation above sea level, m",
+ "Этаж": "Floor number",
+ "Высота этажа, м": "Floor-to-floor height, m",
+ "Прибор над полом, м": "Monitor height above floor, m",
+ "Подставить высоту": "Use calculated elevation",
+ "Земля + (этаж − 1) × высота этажа + высота над полом. После расчёта нажмите «Сохранить настройки».": "Ground elevation + (floor number − 1) × floor height + height above floor. Count the ground floor as 1, then choose Save settings.",
+ "Название прибора": "Device name",
+ "До 16 русских или 32 латинских букв.": "Up to 32 Latin or 16 Cyrillic letters.",
+ "Адрес в домашней сети": "Home network address",
+ "Например, air-bedroom. От 1 до 31 латинских букв, цифр и дефисов внутри имени. Для разных приборов задайте разные адреса.": "For example, air-bedroom. Use 1 to 31 Latin letters, digits or internal hyphens. Give each monitor a unique address.",
+ "Часовой пояс": "Time zone",
+ "UTC+2 · Калининград": "UTC+2 · Kaliningrad",
+ "UTC+3 · Москва": "UTC+3 · Moscow",
+ "UTC+4 · Самара, Саратов": "UTC+4 · Samara, Saratov",
+ "UTC+5 · Екатеринбург": "UTC+5 · Yekaterinburg",
+ "UTC+6 · Омск": "UTC+6 · Omsk",
+ "UTC+7 · Красноярск": "UTC+7 · Krasnoyarsk",
+ "UTC+8 · Иркутск": "UTC+8 · Irkutsk",
+ "UTC+9 · Якутск": "UTC+9 · Yakutsk",
+ "UTC+10 · Владивосток": "UTC+10 · Vladivostok",
+ "UTC+11 · Магадан": "UTC+11 · Magadan",
+ "UTC+12 · Камчатка": "UTC+12 · Kamchatka",
+ "UTC · Всемирное время": "UTC · Coordinated Universal Time",
+ "Используется для времени на графиках.": "Used for chart timestamps.",
+ "Сохранить настройки": "Save settings",
+ "Синхронизация времени": "Time synchronization",
+ "При доступе к интернету часы устанавливаются автоматически. Если его нет, можно взять время с этого телефона или компьютера.": "The clock syncs automatically over the internet. When offline, you can set it using this phone or computer.",
+ "Перенесли прибор?": "Moved the monitor?",
+ "Высота тоже влияет на давление. После переноса на другой этаж начните наблюдение заново, чтобы перепад высоты не выглядел как изменение погоды. История измерений сохранится.": "Altitude affects pressure. After moving to another floor, restart trend tracking to keep the altitude change from affecting the weather estimate. Your history stays intact.",
+ "Начать наблюдение давления заново": "Restart pressure trend tracking",
+ "Домашний Wi-Fi": "Home Wi-Fi",
+ "Выберите сеть или введите её название.": "Choose a network or enter its name.",
+ "Найти сети": "Scan for networks",
+ "Название сети": "Network name",
+ "ESP32-C3 подключается к сетям 2,4 ГГц.": "ESP32-C3 connects to 2.4 GHz networks.",
+ "Пароль": "Password",
+ "Для открытой сети оставьте пустым.": "Leave blank for an open network.",
+ "Подключить прибор": "Connect monitor",
+ "После подключения откройте адрес прибора в той же домашней сети. Пароль Wi-Fi обратно не отображается.": "After connecting, open the monitor’s address on the same home network. The saved Wi-Fi password stays hidden.",
+ "Открыть прибор в домашней сети": "Open monitor on home network",
+ "Подключить с телефона": "Set up with phone",
+ "Настройка с телефона": "Phone setup",
+ "Откройте Wi-Fi на телефоне и выберите": "On your phone, open Wi-Fi settings and choose",
+ "сеть с экрана прибора": "the network shown on the monitor",
+ ". Пароль показан на экране прибора.": ". The password appears on the monitor.",
+ "Если телефон сообщает «Без интернета», оставайтесь в этой сети.": "If your phone reports “No internet”, stay on this network.",
+ "Откройте в браузере": "In your browser, open",
+ "и укажите домашний Wi-Fi.": "and enter your home Wi-Fi details.",
+ "Нижняя подсветка": "Underlighting",
+ "Свой цвет или индикация CO₂. Яркость задаётся отдельно от экрана; его выключение подсветку не гасит. Изменения применяются кнопкой сохранения.": "Choose a night light color or a CO₂ indicator. The light stays on when the display is off and has its own brightness control. Save to apply changes.",
+ "Подсветка включена": "Light on",
+ "Режим подсветки": "Light mode",
+ "Свой цвет / ночник": "Custom color / night light",
+ "Индикатор CO₂": "CO₂ indicator",
+ "Выбранный цвет сохраняется при смене режима.": "Switching modes keeps your chosen color.",
+ "Цвет": "Color",
+ "Яркость подсветки": "Light brightness",
+ "Сохранить подсветку": "Save light settings",
+ "Загружаем настройки подсветки…": "Loading light settings…",
+ "Прибор отправляет показания на ваш MQTT-сервер в формате JSON. Управление доступно только в локальной сети.": "The monitor sends readings as JSON to your MQTT broker. It does not accept remote commands.",
+ "Публиковать показания": "Publish readings",
+ "Сервер": "Broker",
+ "Имя или IP-адрес. Без mqtt://, порта и пути.": "Enter a hostname or IP address without mqtt://, port or path.",
+ "Порт": "Port",
+ "Шифрование TLS": "TLS encryption",
+ "Проверяем сертификат сервера. Для TLS нужны верные часы прибора.": "The monitor verifies the broker certificate. TLS needs an accurate clock.",
+ "Обычно TLS использует порт 8883, без TLS используют 1883.": "The usual ports are 8883 with TLS and 1883 without TLS.",
+ "Пользователь": "Username",
+ "Если сервер требует авторизацию. До 63 байт UTF-8.": "For brokers that require authentication. Up to 63 UTF-8 bytes.",
+ "Пароль сервера": "Broker password",
+ "Пустое поле оставляет сохранённый пароль. До 127 байт UTF-8.": "Leave blank to keep the saved password. Up to 127 UTF-8 bytes.",
+ "Удалить сохранённый пароль": "Delete saved password",
+ "Префикс тем": "Topic prefix",
+ "Латинские буквы, цифры, дефис, подчёркивание и / между непустыми уровнями. До 95 символов.": "Use Latin letters, digits, hyphens and underscores. Separate nonempty levels with / and keep the prefix within 95 characters.",
+ "Публиковать раз в … секунд": "Publish interval, seconds",
+ "От 5 до 3600 секунд.": "From 5 to 3600 seconds.",
+ "Корневой сертификат сервера": "Broker root certificate",
+ "CA-сертификат в PEM": "CA certificate in PEM format",
+ "Пустое поле: встроенный ISRG Root X1 для Let’s Encrypt. Для другого центра сертификации вставьте его корневой CA-сертификат, до 4095 байт. Приватный ключ сюда не нужен.": "Leave blank to use the built-in ISRG Root X1 for Let’s Encrypt. For another authority, paste its root CA certificate of up to 4095 bytes. Do not enter a private key.",
+ "Сохранить MQTT": "Save MQTT settings",
+ "Загружаем настройки MQTT…": "Loading MQTT settings…",
+ "Повторить загрузку": "Retry",
+ "Состояние пока неизвестно.": "Status not yet available.",
+ "Тема с показаниями": "Readings topic",
+ "Копировать": "Copy",
+ "Тема доступности": "Availability topic",
+ "Это темы сохранённых настроек. Форма открыта по HTTP в локальной сети: вводите пароль только в своей доверенной сети. TLS защищает соединение прибора с MQTT-сервером.": "These topics reflect saved settings. This form uses local HTTP, so only enter your password on a trusted network. TLS protects the connection between the monitor and the broker.",
+ "Подсказки по освещению": "Lighting alerts",
+ "Выберите готовый порог или задайте свой текст. Подсказка появляется после 5 секунд устойчивого условия; небольшие колебания света её не переключают.": "Choose a preset or enter your own message. Alerts appear after five seconds of sustained conditions and ignore small fluctuations in light.",
+ "Показывать подсказки": "Show alerts",
+ "Общий выключатель. Каждое правило можно отключить отдельно.": "Use this switch for all alerts. You can also disable individual rules.",
+ "Ждём показания света…": "Waiting for light readings…",
+ "Комната · ниже 150 лк": "Room · below 150 lx",
+ "Учёба · ниже 300 лк": "Study · below 300 lx",
+ "Чтение и письмо · ниже 500 лк": "Reading and writing · below 500 lx",
+ "150 лк для комнаты относятся к полу (": "The 150 lx room target applies at floor level (",
+ "источник": "source",
+ "), 300 лк для учёбы — к рабочей поверхности (": "), and the 300 lx study target applies at the work surface (",
+ "). 500 лк — наш ориентир для чтения и письма. Для работы за ПК справочный диапазон — 75–300 лк; свой порог можно задать ниже (": "). We suggest 500 lx for reading and writing. A typical range for computer work is 75–300 lx. You can set your own threshold below (",
+ "На верхней панели датчик установлен сенсором вверх. На странице тетради может быть светлее или темнее. Подберите порог для места, где стоит прибор.": "The sensor faces up on top of the monitor. Light levels on a notebook may differ. Choose a threshold that works where the monitor sits.",
+ "Правил пока нет. Без правил подсказки не появляются.": "Add a rule to receive alerts.",
+ "+ Добавить правило": "+ Add rule",
+ "0 из 6": "0 of 6",
+ "Сохранить подсказки": "Save alerts",
+ "Подключение, память и состояние датчиков.": "Connection, storage and sensor status.",
+ "Подключение и работа": "Connection and uptime",
+ "История измерений": "Measurement history",
+ "Записи без времени не отображаются на календарном графике. Полная выгрузка включает всю сохранённую историю, в том числе такие записи.": "Charts show only readings with timestamps. The full export includes all saved readings, even those without timestamps.",
+ "Выгрузить все записи, включая без времени": "Export all readings, including untimed records",
+ "Диагностика датчиков": "Sensor diagnostics",
+ "RAW — служебный ответ S8. При ошибке он не считается измерением CO₂.": "RAW is the S8 diagnostic response. The monitor ignores it as a CO₂ reading during an error.",
+ "Расстояние · VL53L0X": "Distance · VL53L0X",
+ "Ждём датчик расстояния…": "Waiting for distance sensor…",
+ "Дальномер работает согласно выбранному режиму. Выбор режима доступен в настройках.": "You can choose how the distance sensor works in Settings.",
+ "APDS-9960: нет данных.": "APDS-9960 has no data.",
+ "Управление прибором": "Device controls",
+ "Клавиша питания на корпусе отключает прибор. Через эту страницу можно погасить экран, сохранив измерения и связь.": "Use the power switch on the case to turn off the monitor. Here you can turn off only the screen while measurement and connectivity continue.",
+ "Выберите один из четырёх режимов в настройках. Для ручной яркости предусмотрен режим 4. Нижняя подсветка управляется отдельно.": "Choose one of four modes in Settings. Mode 4 provides manual brightness. Underlighting works independently.",
+ "Время: UTC+4": "Time zone UTC+4",
+ "Разделы": "Sections",
+ "Период графиков": "Chart range",
+ "Укажите известную высоту": "Enter the known elevation",
+ "Например, спальня": "For example, bedroom",
+ "Имя вашей сети": "Your network name",
+ "Пароль сети": "Wi-Fi password",
+ "Нижняя подсветка включена": "Underlighting on",
+ "Публиковать показания по MQTT": "Publish readings over MQTT",
+ "Шифрование MQTT TLS": "MQTT TLS encryption",
+ "Освещённость": "Illuminance",
+ "лк": "lx",
+ " д ": " d ",
+ " ч ": " h ",
+ " мин": " min",
+ "Прибор вернул непонятный ответ.": "The monitor sent an unreadable response.",
+ "Сначала дождитесь связи с прибором.": "Wait for the monitor to connect first.",
+ "Адрес прибора: ": "Monitor address: ",
+ "уточняется": "pending",
+ ". Открывайте его в той же домашней сети.": ". Open it on the same home network.",
+ "Сеть настройки: ": "Setup network: ",
+ ". Адрес: ": ". Address: ",
+ "Прибор подключён к «": "The monitor is connected to “",
+ "». Верните телефон в эту домашнюю сеть и откройте ссылку ниже. Если имя не открывается, используйте адрес http://": "”. Switch your phone back to this network and open the link below. If the hostname does not work, try http://",
+ "Открываем сеть настройки…": "Starting the setup network…",
+ "Сеть настройки включена. Имя сети и пароль смотрите на экране прибора.": "Setup network active. The monitor shows the network name and password.",
+ "Пароль будет удалён после сохранения.": "Saving will delete the password.",
+ "Пароль сохранён. ": "Password saved. ",
+ "Пароль не задан. ": "No password set. ",
+ "Пустое поле оставляет его без изменений. До 127 байт UTF-8.": "Leave blank to keep it unchanged. Up to 127 UTF-8 bytes.",
+ "TLS проверяет сертификат сервера. Обычно используют порт 8883.": "TLS verifies the broker certificate. The usual port is 8883.",
+ "Без TLS показания и пароль передаются серверу без шифрования. Обычно используют порт 1883.": "Without TLS, readings and your password travel unencrypted. The usual port is 1883.",
+ "Публикация выключена": "Publishing off",
+ "Применяем настройки": "Applying settings",
+ "Ждём Wi-Fi": "Waiting for Wi-Fi",
+ "Ждём синхронизацию часов для TLS": "Waiting for clock sync for TLS",
+ "Подключаемся к серверу": "Connecting to broker",
+ "Соединение установлено": "Connected",
+ "Ошибка соединения": "Connection error",
+ "Ошибка TLS": "TLS error",
+ "Не удалось обновить состояние MQTT. ": "Could not refresh MQTT status. ",
+ "Нет свежего состояния MQTT.": "MQTT status is out of date.",
+ "Состояние неизвестно": "Unknown status",
+ "Данные о последней публикации пока недоступны.": "Last publish time unavailable.",
+ "Публикаций ещё не было.": "No messages published yet.",
+ "Последняя публикация: ": "Last published ",
+ " с": " s",
+ " назад.": " ago.",
+ " Отправлено: ": " Messages sent: ",
+ "Прибор вернул неполные настройки.": "The monitor returned incomplete settings.",
+ "Сохранённые настройки.": "Saved settings.",
+ "Не удалось загрузить MQTT. ": "Could not load MQTT settings. ",
+ "Есть несохранённые изменения.": "You have unsaved changes.",
+ "Укажите имя или IP-адрес сервера без протокола, порта и пути.": "Enter a broker hostname or IP address without a protocol, port or path.",
+ "Порт: целое число от 1 до 65535.": "Enter a whole port number from 1 to 65535.",
+ "Имя пользователя: не больше 63 байт UTF-8.": "Use up to 63 UTF-8 bytes for the username.",
+ "Пароль: не больше 127 байт UTF-8.": "Use up to 127 UTF-8 bytes for the password.",
+ "Для пароля укажите пользователя.": "Enter a username to use a password.",
+ "Префикс: до 95 латинских букв, цифр, дефисов, подчёркиваний и / между непустыми уровнями.": "Use up to 95 Latin letters, digits, hyphens or underscores, with / between nonempty topic levels.",
+ "Интервал: целое число от 5 до 3600 секунд.": "Enter a whole interval from 5 to 3600 seconds.",
+ "Нужен CA-сертификат в PEM, до 4095 байт. Пустое поле использует ISRG Root X1.": "Enter a PEM CA certificate up to 4095 bytes, or leave blank for ISRG Root X1.",
+ "Сохраняем MQTT…": "Saving MQTT settings…",
+ "MQTT сохранён. Состояние соединения обновится ниже.": "MQTT settings saved. The connection status will update below.",
+ "MQTT сохранён. Остались новые несохранённые изменения.": "MQTT settings saved. You still have unsaved changes.",
+ "Тема скопирована.": "Topic copied.",
+ "Тема выделена. Скопируйте её через меню браузера.": "Topic selected. Copy it using the browser menu.",
+ "SGP41 не подключён": "SGP41 disconnected",
+ "Ошибка чтения SGP41": "SGP41 read error",
+ "Запуск SGP41": "Starting SGP41",
+ "Подготовка датчика": "Preparing sensor",
+ "Нет свежих данных": "No recent readings",
+ "Прогрев алгоритма": "Algorithm warming up",
+ "С учётом влажности и температуры": "Temperature and humidity adjusted",
+ "Без компенсации температуры и влажности": "No temperature or humidity compensation",
+ "На уровне моря ≈": "At sea level ≈",
+ "У прибора": "At the monitor",
+ "Ошибка S8 · ": "S8 error · ",
+ "Нет достоверных данных": "No valid readings",
+ "Нет связи · последнее значение": "Offline · last reading",
+ "Данные устарели · ": "Last reading · ",
+ "Концентрация CO₂": "CO₂ concentration",
+ "Температура воздуха": "Air temperature",
+ "Относительная влажность": "Relative humidity",
+ " мм рт. ст.": " mmHg",
+ "Тенденция уточняется": "Assessing the trend",
+ "Возможны осадки": "Precipitation possible",
+ "Возможно прояснение": "Skies may clear",
+ "Без явной тенденции": "No clear trend",
+ "Приблизительная оценка по изменению давления.": "Estimate based on changes in pressure.",
+ "Ожидаем точное время": "Waiting for clock sync",
+ "После синхронизации часов оценка появится при наличии трёх часов наблюдений.": "After the clock syncs, the estimate requires three hours of readings.",
+ "Оценка временно недоступна": "Estimate temporarily unavailable",
+ "Нужны свежие показания датчика.": "The sensor needs to provide a fresh reading.",
+ "Нет данных о давлении": "No pressure data",
+ "Оценка появится после восстановления измерений.": "The estimate will return when readings resume.",
+ "Название": "Name",
+ "Версия": "Firmware",
+ "Работает": "Uptime",
+ "Подключён": "Connected",
+ "Не подключён": "Disconnected",
+ "Адрес в сети": "IP address",
+ "Сигнал Wi-Fi": "Wi-Fi signal",
+ "Сеть настройки": "Setup network",
+ "Адрес настройки": "Setup address",
+ "Часы": "Clock",
+ "Не синхронизированы": "Not synchronized",
+ "Свободная RAM": "Free RAM",
+ " КБ": " KB",
+ "Сохранено записей": "Saved records",
+ "Максимум записей": "Record capacity",
+ "Занято историей": "History storage used",
+ "Записей без времени": "Untimed records",
+ "Глубина истории": "Retention",
+ "До 7 суток при записи раз в минуту": "Up to 7 days at one record per minute",
+ "Устаревшие данные": "Stale readings",
+ "Данные поступают": "Receiving data",
+ "Ошибка / нет данных": "Error / no data",
+ "Сейчас подключён к «": "Connected to “",
+ "». Можно выбрать другую сеть.": "”. You can choose another network.",
+ "Подключите прибор к своей сети, чтобы смотреть показания с телефона.": "Connect the monitor to your network to view readings on your phone.",
+ "Прибор на связи": "Monitor online",
+ "Нет связи": "Offline",
+ "Обновлено ": "Updated ",
+ "Показания не обновляются": "Readings paused",
+ " · домашний монитор": " · Home air monitor",
+ "Мало света для комнаты": "The room needs more light",
+ "Добавьте света для учёбы": "Increase the light for studying",
+ "Добавьте света для чтения и письма": "Increase the light for reading and writing",
+ "Правило ": "Rule ",
+ " из 6": " of 6",
+ "Не удалось прочитать правила.": "Could not read the rules.",
+ "Ждём состояние подсказок…": "Waiting for alert status…",
+ "Подсказки отключены.": "Alerts are off.",
+ "Нет свежих данных о свете. Подсказки пока не выводятся.": "No recent light readings. Alerts are paused.",
+ "Активных подсказок: ": "Active alerts: ",
+ "Условия правил пока не сработали.": "No rules have triggered yet.",
+ " лк · ": " lx · ",
+ ": порог от 0 до 120000 лк, целое число.": ": enter a whole number from 0 to 120000 lx.",
+ ": текст до 64 символов и 128 байт, без переводов строки.": ": use up to 64 characters and 128 bytes, without line breaks.",
+ "Сохранено. Остались новые несохранённые изменения.": "Saved. You still have unsaved changes.",
+ "Подсказки сохранены.": "Alerts saved.",
+ "Дальномер выключен. VEML7700 автоматически регулирует яркость.": "The distance sensor is off. VEML7700 adjusts brightness automatically.",
+ "Дальномер только показывает расстояние. VEML7700 автоматически регулирует яркость.": "The sensor only shows distance. VEML7700 adjusts brightness automatically.",
+ "Проход ладони на расстоянии до 15 см переключает экран. Уберите ладонь перед следующим проходом. Яркость регулирует VEML7700.": "Wave within 15 cm to toggle the display. Move your hand away before the next wave. VEML7700 controls brightness.",
+ "Проход ладони до 15 см переключает экран. Для яркости задержите ладонь в 20–40 см примерно на секунду до «Яркость»: 20 см — 1 %, 40 см — 100 %. Можно использовать ползунок. После регулировки уберите руку в сторону на 1–2 с, затем сделайте отдельный проход. Расстояния — по показаниям экрана.": "Wave within 15 cm to toggle the display. To adjust brightness, hold your palm 20–40 cm away for about a second until “Brightness” appears. Move between 20 cm for 1% and 40 cm for 100%, or use the slider. Move your hand aside for 1–2 seconds before waving again. Use the distances shown on the display.",
+ " Дальномер недоступен. После проверки подключения перезапустите прибор. Выбранный режим можно сохранить.": " The distance sensor is unavailable. Check the wiring and restart the monitor. You can still save this mode.",
+ " Регулировка яркости недоступна для этого экрана.": " Brightness control is unavailable for this display.",
+ " см": " cm",
+ "Нет свежих данных о расстоянии.": "No recent distance readings.",
+ "Нет подтверждения остановки · ": "Stop not confirmed · ",
+ "нет связи": "offline",
+ "Останавливаем измерение…": "Stopping measurements…",
+ "Дальномер выключен · режим 1.": "Distance sensor off · mode 1.",
+ "VL53L0X не подключён.": "VL53L0X disconnected.",
+ "Дальномер недоступен · ": "Distance sensor unavailable · ",
+ "Дальномер запускается.": "Starting distance sensor.",
+ "Расстояние недоступно · ": "Distance unavailable · ",
+ "нет достоверного измерения": "no valid reading",
+ "Расстояние до объекта перед датчиком.": "Distance to the object in front of the sensor.",
+ "APDS-9960: нет свежих данных.": "No recent APDS-9960 readings.",
+ "подключён": "connected",
+ " · управление через VL53L0X.": " · controls use VL53L0X.",
+ "APDS-9960 не подключён.": "APDS-9960 disconnected.",
+ "Ниже 800 ppm зелёный, от 800 красный. При ошибке S8 или устаревших данных светодиод гаснет.": "Green below 800 ppm, red at 800 ppm and above. The LED turns off if the S8 reports an error or the reading is stale.",
+ "Нет связи: состояние подсветки неизвестно.": "Offline. Light status unknown.",
+ "Подсветка выключена.": "Light off.",
+ "Свой цвет, яркость ": "Custom color, brightness ",
+ "Нет свежих данных S8: индикатор погашен.": "No recent S8 reading. Indicator off.",
+ "зелёный": "green",
+ "красный": "red",
+ ", яркость ": ", brightness ",
+ "Сохранённые настройки. Подсветка управляется отдельно от яркости экрана.": "Saved settings. The light works independently of display brightness.",
+ "Подсветка платы недоступна.": "Board light unavailable.",
+ "Не удалось загрузить подсветку. ": "Could not load light settings. ",
+ "Подсветка сохранена.": "Light settings saved.",
+ " лк": " lx",
+ "Нет связи с прибором. Текущая яркость неизвестна.": "Monitor offline. Current brightness unknown.",
+ "Экран погашен": "Display off",
+ "Регулировка яркости для этого экрана недоступна.": "Brightness control is unavailable for this display.",
+ "Сейчас: автояркость ": "Auto brightness at ",
+ "Ждём датчик света. Пока ручная яркость ": "Waiting for the light sensor. Manual brightness at ",
+ "Автояркость настраивается. Сейчас ": "Adjusting auto brightness. Current level ",
+ "Сейчас: ручная яркость ": "Manual brightness at ",
+ " Изменения вступят в силу после сохранения.": " Save to apply changes.",
+ "Время: ": "Time zone ",
+ "Не удалось загрузить настройки. ": "Could not load settings. ",
+ "Укажите известную высоту земли от −500 до 5000 м.": "Enter a known ground elevation between −500 and 5000 m.",
+ "Этаж: целое число от 1; высота этажа больше 0; высота над полом не меньше 0.": "Use a whole floor number starting at 1, a positive floor height and a nonnegative monitor height.",
+ "Полученная высота выходит за диапазон от −500 до 5000 м.": "Calculated elevation falls outside the range of −500 to 5000 m.",
+ "Подставлено ": "Elevation set to ",
+ " м. Сохраните настройки.": " m. Save settings to apply.",
+ "Высота: от −500 до 5000 м с шагом 0,1 м.": "Enter an elevation from −500 to 5000 m in steps of 0.1 m.",
+ "Адрес: 1–31 латинские буквы, цифры и дефисы внутри имени. Нужна хотя бы одна буква; localhost не подходит.": "Use 1–31 Latin letters, digits or internal hyphens, including at least one letter. The name localhost is reserved.",
+ "Название слишком длинное: до 16 русских или 32 латинских букв.": "Name too long. Use up to 32 Latin or 16 Cyrillic letters.",
+ "Сохраняем…": "Saving…",
+ "Адрес сохранён. Сеть переподключится через несколько секунд. В домашней сети откройте новую ссылку. Если вы в сети настройки, сначала завершите подключение прибора к домашнему Wi-Fi.": "Address saved. The monitor will reconnect in a few seconds. Open the new link on your home network. If you are on the setup network, finish connecting the monitor to your home Wi-Fi first.",
+ "Настройки сохранены. Остались новые несохранённые изменения.": "Settings saved. You still have unsaved changes.",
+ "Настройки сохранены.": "Settings saved.",
+ "Время установлено с этого устройства.": "Clock set from this device.",
+ "Наблюдение начато заново. Первая оценка появится через 3 часа.": "Tracking restarted. The first estimate will appear in 3 hours.",
+ "Конец должен быть позже начала.": "The end must be later than the start.",
+ "За этот период ещё нет записей. Первая точка появится после минуты измерений.": "No records for this period yet. The first point appears after a minute of readings.",
+ "Не удалось обновить историю. ": "Could not refresh history. ",
+ "История недоступна": "History unavailable",
+ "Для этого периода нет данных": "No data for this period",
+ "мин ": "min ",
+ " · макс ": " · max ",
+ "Ищем сети…": "Scanning…",
+ "Поиск занимает слишком много времени. Попробуйте ещё раз.": "The scan is taking too long. Try again.",
+ "С паролем": "Secured",
+ "Открытая": "Open",
+ "сильный": "strong",
+ "средний": "fair",
+ "слабый": "weak",
+ "Выберите сеть": "Choose a network",
+ "Сети не найдены. Имя можно ввести вручную.": "No networks found. Enter the name manually.",
+ "Передаём настройки…": "Sending settings…",
+ "Настройки приняты. Прибор подключается к домашней сети.": "Settings received. The monitor is connecting to your home network.",
+ "После подключения прибора верните телефон в выбранную домашнюю сеть и откройте ссылку ниже. Если подключение не получилось, останьтесь в сети настройки и проверьте пароль.": "Once the monitor connects, switch your phone back to the selected home network and open the link below. If the connection fails, stay on the setup network and check the password.",
+ "Неверный адрес прибора": "Invalid monitor address",
+ "Запрос с другого сайта запрещён": "Requests from other sites are blocked",
+ "Обновите страницу прибора": "Refresh the monitor page",
+ "Слишком длинный запрос": "Request too long",
+ "Ожидается форма": "Expected form data",
+ "Не удалось прочитать запрос": "Could not read the request",
+ "Некорректное тело запроса": "Invalid request body",
+ "Некорректная форма": "Invalid form data",
+ "Раздел истории отсутствует": "History partition missing",
+ "История не подключена; существующие данные не стирались": "History unavailable. Existing records are intact.",
+ "Страница не найдена": "Page not found",
+ "Подсветка платы недоступна": "Board light unavailable",
+ "Выберите свой цвет или индикатор CO2": "Choose a custom color or the CO₂ indicator",
+ "Проверьте режим, яркость 1–100 и цвет RGB (6 hex)": "Check the mode, brightness from 1 to 100 and six-digit RGB hex color",
+ "Не удалось сохранить подсветку": "Could not save light settings",
+ "Ошибка записи подсветки": "Error writing light settings",
+ "Слишком длинный список подсказок": "Alert list too long",
+ "Недостаточно памяти": "Insufficient memory",
+ "Некорректный список подсказок": "Invalid alert list",
+ "Проверьте версию, режим и число правил (до 6)": "Check the version, mode and number of rules (up to 6)",
+ "Лишние или пропущенные поля правила": "Unexpected or missing rule fields",
+ "Неполное правило": "Incomplete rule",
+ "Условие: lt или gt": "Choose lt or gt",
+ "Порог: целое число от 0 до 120000 лк": "Enter a whole threshold from 0 to 120000 lx",
+ "Введите текст подсказки": "Enter an alert message",
+ "Текст: до 64 символов и 128 байт UTF-8": "Use up to 64 characters and 128 UTF-8 bytes",
+ "Текст: до 64 символов, без переводов строки": "Use up to 64 characters without line breaks",
+ "Не удалось сохранить подсказки": "Could not save alerts",
+ "Ошибка записи подсказок": "Error writing alerts",
+ "MQTT временно недоступен": "MQTT temporarily unavailable",
+ "Слишком длинный запрос MQTT": "MQTT request too long",
+ "Некорректная форма MQTT": "Invalid MQTT form data",
+ "Неизвестный параметр MQTT": "Unknown MQTT setting",
+ "Некорректное включение MQTT": "Invalid MQTT enabled state",
+ "Некорректный режим TLS": "Invalid TLS mode",
+ "Порт от 1 до 65535": "Port must be from 1 to 65535",
+ "Интервал от 5 до 3600 секунд": "Interval must be from 5 to 3600 seconds",
+ "Слишком длинное значение MQTT": "MQTT value too long",
+ "Некорректное удаление пароля": "Invalid password removal option",
+ "Выберите новый пароль или удаление пароля": "Choose either a new password or password removal",
+ "Пароль до 127 байт": "Use up to 127 bytes for the password",
+ "Проверьте адрес сервера, логин и тему MQTT. Адрес без протокола и пути; тема без + и #": "Check the broker address, username and MQTT topic. Omit the protocol and path from the address and avoid + and # in the topic.",
+ "Некорректный CA-сертификат PEM": "Invalid PEM CA certificate",
+ "Не удалось сохранить MQTT": "Could not save MQTT settings",
+ "Адрес: 1–31 латинские буквы, цифры и дефис; без .local": "Use 1–31 Latin letters, digits or hyphens without .local",
+ "Этот адрес уже занят в домашней сети": "Another device on the network uses this address",
+ "Имя: от 1 до 32 байт": "Name must be 1–32 bytes",
+ "Яркость: 1–100": "Set brightness from 1 to 100",
+ "Минимум: 1–100": "Set minimum brightness from 1 to 100",
+ "Неверное состояние экрана": "Invalid display state",
+ "Обновите страницу и выберите режим дальномера": "Refresh the page and choose a distance sensor mode",
+ "Режим: 1–4": "Choose a mode from 1 to 4",
+ "Единицы давления: hpa или mmhg": "Use hPa or mmHg",
+ "Давление: station или sea_level": "Select station or sea_level",
+ "Высота: от -500 до 5000 м, один знак после точки": "Enter an elevation from −500 to 5000 m with up to one decimal place",
+ "Неверный часовой пояс": "Invalid time zone",
+ "Не удалось сохранить настройки": "Could not save settings",
+ "Ошибка записи настроек": "Error writing settings",
+ "Неверная дата": "Invalid date",
+ "Не удалось установить время": "Could not set the clock",
+ "Неизвестное действие": "Unknown action",
+ "Прибор занят, повторите": "Monitor busy. Try again.",
+ "Укажите имя сети до 32 байт": "Enter a network name of up to 32 bytes",
+ "Пароль: 8–63 символа, либо пустой для открытой сети": "Enter an 8–63 character password or leave blank for an open network",
+ "Сначала установите время прибора": "Set the monitor clock first",
+ "Прибор занят": "Monitor busy",
+ "Слишком длинные параметры": "Parameters too long",
+ "Неверный интервал": "Invalid interval",
+ "Неверный режим выгрузки": "Invalid export mode",
+ "Неверное начало": "Invalid start time",
+ "Неверный конец": "Invalid end time",
+ "Число точек: 10–600": "Choose 10–600 points",
+ "Интервал должен быть не больше 7 суток": "Choose a period of up to 7 days",
+ "Не удалось прочитать историю": "Could not read history",
+ "Недостаточно памяти MQTT": "Insufficient memory for MQTT",
+ "Для проверки сертификата нужны часы": "Certificate verification requires the correct time",
+ "Не удалось подключиться: сеть или TLS-сертификат": "Connection failed. Check the network and TLS certificate.",
+ "Не удалось подключиться к серверу": "Could not connect to broker",
+ "Сервер отклонил логин или пароль": "The broker rejected the username or password",
+ "Сервер отклонил MQTT или не ответил": "The broker refused MQTT or did not respond",
+ "Соединение прервано": "Connection lost",
+ "Не удалось отправить показания": "Could not send readings",
+ "Нужно 3 ч истории": "Three hours of history needed",
+ "Давление растёт; возможно прояснение": "Rising pressure suggests clearer skies.",
+ "Давление падает; возможны осадки": "Falling pressure suggests possible precipitation.",
+ "Изменение давления пока не даёт выраженной тенденции": "Pressure changes show no clear trend yet.",
+ "Нужны свежие данные и не менее трёх часов наблюдений": "Recent data and three hours of readings are required.",
+ "Язык интерфейса и экрана": "Browser and display language",
+ "Не удалось сохранить язык": "Could not save the language",
+ "Выберите русский или английский язык": "Choose Russian or English",
+ "Язык браузера и экрана сохранён.": "Browser and display language saved.",
+ "Нет ответа от прибора. Проверьте соединение и повторите.": "The monitor did not respond. Check the connection and try again.",
+ "Проверьте соединение с прибором.": "Check your connection to the monitor.",
+ "Ошибка запроса": "Request failed",
+ "Удалить": "Remove",
+ "Условие": "Condition",
+ "Ниже": "Below",
+ "Выше": "Above",
+ "Порог, лк": "Threshold, lx",
+ "Текст подсказки": "Alert message",
+ "До 64 символов и 128 байт UTF-8.": "Up to 64 characters and 128 UTF-8 bytes.",
+ "История: ": "History: ",
+ "Загружаем историю…": "Loading history…",
+ "Давление у прибора, без приведения к уровню моря.": "Pressure measured at the monitor, without sea-level adjustment.",
+ "Среднее за 30 минут. Время: конец последнего учтённого интервала.": "30-minute average. Each timestamp marks the end of the last included interval.",
+ "Давление снижается. Возможны облачность и осадки.": "Falling pressure suggests cloudy skies and possible precipitation.",
+ "Не удалось открыть сеть": "Could not start the setup network",
+ "Не удалось сохранить адрес": "Could not save the address",
+ "Сохранение языка…": "Saving language…",
+ "Сеть Wi-Fi": "Wi-Fi network",
+ "Язык": "Language",
+ "Нет данных": "No data",
+ "Nitroid Air · Свои данные, у себя дома": "Nitroid Air · Your home air monitor"
+};
+
+// UI strings only. Sensor values, SSIDs, device names, messages, credentials
+// and protocol fields are never passed through the page translator.
+let language='ru',languageKnown=false,languageSet=false,languageBusy=false,languageRevision=0;
+const tr=text=>language==='en' && Object.prototype.hasOwnProperty.call(english,text)?english[text]:text;
+const locale=()=>language==='en'?'en-GB':'ru-RU';
+const preferredLanguage=()=>!navigator.language||/^ru(?:-|$)/i.test(navigator.language)?'ru':'en';
+const languageButtons=all('[data-language]');
+const staticLabels=[];
+const uiTree=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let node; (node=uiTree.nextNode()); ){
+ const key=node.data.trim();
+ if(!node.parentElement.closest('script,style')&&Object.prototype.hasOwnProperty.call(english,key)){
+  const original=node.data;
+  staticLabels.push(()=>{if(node.isConnected)node.data=original.replace(key,tr(key));});
+ }
+}
+for(const el of all('[aria-label],[placeholder],[title]')){
+ for(const attr of ['aria-label','placeholder','title']){
+  const key=el.getAttribute(attr);
+  if(key&&Object.prototype.hasOwnProperty.call(english,key))staticLabels.push(()=>el.setAttribute(attr,tr(key)));
+ }
+}
+function languageControls(){
+ for(const button of languageButtons){
+  button.disabled=languageBusy||!current?.csrf||!languageKnown;
+  button.setAttribute('aria-pressed',String(button.dataset.language===language));
+ }
+ $('language-switch').setAttribute('aria-busy',String(languageBusy));
+}
+function restoreMessage(el){
+ const value=el.textContent;
+ if(!value)return;
+ // Only built-in notifications are translated. Clear ephemeral composite errors
+ // rather than parsing a potentially user-supplied name in their text.
+ const key=Object.prototype.hasOwnProperty.call(english,value)?value:Object.keys(english).find(k=>english[k]===value);
+ el.textContent=key?tr(key):'';
+}
+function renderLanguage(next){
+ if(next===language)return;
+ language=next;
+ document.documentElement.lang=language;
+ staticLabels.forEach(refresh=>refresh());
+ all('.feedback,#scan-status,#network-result-text,#toast').forEach(restoreMessage);
+ if(!$('network-result-text').textContent && !$('network-result').hidden){
+  $('network-result').hidden=true;
+ }
+ if(!$('toast').textContent)$('toast').hidden=true;
+ setText('device-name',current?.device?.name||'Nitroid Air');
+ document.title=(current?.device?.name||'Nitroid Air')+tr(' · домашний монитор');
+ setText('footer-timezone',tr('Время: ')+tzText());
+ for(const node of all('#scan-list [data-strength]')){
+  node.textContent=securityLabel(node.dataset.secure==='1',Number(node.dataset.strength));
+ }
+ if(lightLoaded)renderLightRules();
+ if(mqttLoaded)mqttControls();
+ renderOta();
+ updateMqttStatus();updateBoardLightControls();updateOptics();updateConnection();updateDevice();
+ buildChartCards();
+ if(range.to)updatePeriod();
+ if(lastHistoryFetch||historyError)renderHistoryNotice();
+ drawCharts();
+}
+function receiveLanguage(s,revision){
+ if(languageBusy||revision!==languageRevision||typeof s?.language_set!=='boolean')return;
+ languageKnown=true;languageSet=s.language_set;
+ renderLanguage(languageSet?(s.language==='en'?'en':'ru'):preferredLanguage());
+ languageControls();
+}
+function pendingLanguage(){return languageKnown&&!languageSet&&!languageBusy?{language}:{};}
+for(const button of languageButtons)button.addEventListener('click',async()=>{
+ const next=button.dataset.language;
+ if(languageBusy||!current?.csrf||(next===language&&languageSet))return;
+ languageBusy=true;languageRevision++;languageControls();
+ try{
+  const result=await post('/api/language',{language:next});
+  if(result.language!==next)throw Error(tr('Не удалось сохранить язык'));
+  languageSet=true;
+  renderLanguage(next);
+  notify(tr('Язык браузера и экрана сохранён.'));
+ }catch(error){notify(error.message);}
+ finally{languageBusy=false;languageRevision++;languageControls();}
+});
+
+const metrics=[{key:'co2',label:'CO₂',unit:'ppm',digits:0,color:'#006e68',minSpan:50},{key:'temperature',get label(){return tr('Температура')},unit:'°C',digits:1,color:'#bd7854',minSpan:1},{key:'humidity',get label(){return tr('Влажность')},unit:'%',digits:1,color:'#477fa6',minSpan:3},{key:'pressure',get label(){return tr('Давление')},get unit(){return tr('гПа')},digits:1,color:'#8d83af',minSpan:1}];
+const historyMetrics=[...metrics,{key:'voc_index',label:'VOC',get unit(){return tr('индекс')},digits:1,color:'#b68b3c',minSpan:10,min:1,max:500},{key:'nox_index',label:'NOx',get unit(){return tr('индекс')},digits:1,color:'#a46d86',minSpan:10,min:1,max:500},{key:'illuminance_lux',get label(){return tr('Освещённость')},get unit(){return tr('лк')},digits:1,color:'#ad6100',minSpan:10,min:0,max:120000,sparse:true}];
+let current=null,lastSuccess=0,lastDeviceEpoch=0,offset=240,settingsLoaded=false,settingsDirty=false,settingsRevision=0,displayCapabilities={},hours=24,customRange=null,historyData={points:[],interval_s:60},range={from:0,to:0},historyBusy=false,historyQueued=false,statusBusy=false,historyError=false,networkFailures=0,lastHistoryFetch=0,toastTimer,scanTimer,scanGeneration=0,chartStates={};
+let optics=null,opticsSuccess=0,opticsBusy=false,boardLightLoaded=false,boardLightLoading=false,boardLightDirty=false,boardLightRevision=0,boardLightAvailable=false,boardLightSaved=null;
+let mqttLoaded=false,mqttBusy=false,mqttSaving=false,mqttDirty=false,mqttRevision=0,mqttGeneration=0,mqttHasPassword=false,mqttStatus=null,mqttStatusTime=0,mqttStatusError='';
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString(locale(),{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const epochNow=()=>current?.device?.clock_valid&&lastDeviceEpoch>0?lastDeviceEpoch+(Date.now()-lastSuccess)/1000:Date.now()/1000;
+const tzText=()=>`UTC${offset>=0?'+':'−'}${Math.abs(offset)/60}`;
+function dateText(epoch,options={hour:'2-digit',minute:'2-digit'}){return new Date((epoch+offset*60)*1000).toLocaleString(locale(),{timeZone:'UTC',...options});}
+function inputDate(epoch){return new Date((epoch+offset*60)*1000).toISOString().slice(0,16);}
+function parseDate(value){return Date.parse(value+'Z')/1000-offset*60;}
+function duration(seconds){if(!finite(seconds))return'—';const days=Math.floor(seconds/86400),h=Math.floor(seconds/3600)%24,m=Math.floor(seconds/60)%60;return(days?days+tr(' д '): '')+(h?h+tr(' ч '):'')+m+tr(' мин');}
+function setText(id,value){$(id).textContent=value;}
+function feedback(id,message,error=false){setText(id,message);$(id).classList.toggle('error',error);}
+function notify(message){clearTimeout(toastTimer);setText('toast',message);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
+async function requestJson(path,opts={},ms=12000){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),ms);try{const response=await fetch(path,{cache:'no-store',credentials:'same-origin',...opts,signal:controller.signal});let data;try{data=await response.json();}catch{throw Error(tr('Прибор вернул непонятный ответ.'));}if(!response.ok||data.ok===false||(path.startsWith('/api/ota')&&data.error))throw Error(tr(data.error)||tr('Ошибка запроса')+' ('+response.status+').');return data;}catch(error){if(error.name==='AbortError')throw Error(tr('Нет ответа от прибора. Проверьте соединение и повторите.'));if(error instanceof TypeError)throw Error(tr('Проверьте соединение с прибором.'));throw error;}finally{clearTimeout(timeout);}}
+let pendingRequests=0;
+async function api(path,opts={}){
+ if(ota.busy)throw Error(tr('Обновление прошивки'));
+ pendingRequests++;
+ try{return await requestJson(path,opts);}finally{pendingRequests--;}
+}
+async function post(path,fields){if(!current?.csrf)throw Error(tr('Сначала дождитесь связи с прибором.'));return api(path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-CSRF-Token':current.csrf},body:new URLSearchParams(fields)});}
+function showTab(name,focus=false){all('[data-tab]').forEach(b=>{const selected=b.dataset.tab===name;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;if(selected&&focus)b.focus();});all('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='panel-'+name);if(name==='monitor')requestAnimationFrame(drawCharts);if(name==='settings'){if(!settingsLoaded)loadSettings();loadBoardLight();loadMqtt();}if(name==='device')loadOptics();}
+all('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelector('.nav').addEventListener('keydown',e=>{const tabs=all('[data-tab]'),i=tabs.indexOf(document.activeElement);if(i<0)return;let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();showTab(tabs[n].dataset.tab,true);}});
+const validHostname=h=>/^[a-z0-9](?:[a-z0-9-]{0,29}[a-z0-9])?$/.test(h)&&/[a-z]/.test(h)&&h!=='localhost';
+function localUrl(n){const match=/^http:\/\/([^./]+)\.local\/$/.exec(n?.local_url||'');if(match&&validHostname(match[1]))return n.local_url;return validHostname(n?.hostname||'')?'http://'+n.hostname+'.local/':'';}
+let wifiPending='';
+function networkResult(message,url=''){setText('network-result-text',message);$('network-result').hidden=false;const link=$('network-address');link.hidden=!url;link.removeAttribute('href');if(url){link.href=url;link.textContent=url;}}
+function updateNetwork(){const n=current?.network||{},first=!!n.setup_active&&!n.connected,form=$('wifi-form'),home=first?$('setup-wifi-slot'):$('wifi-home');if(form.parentElement!==home)home.append(form);$('setup-notice').hidden=!first;$('wifi-home').hidden=first;setText('phone-setup-ssid',n.setup_ssid||tr('сеть с экрана прибора'));const url=localUrl(n)||(n.connected&&/^\d{1,3}(\.\d{1,3}){3}$/.test(n.ip||'')?'http://'+n.ip+'/':'');const link=$('local-address');link.hidden=!n.connected||!url;if(!link.hidden){link.href=url;link.textContent=url;}setText('wifi-help',n.connected?tr('Адрес прибора: ')+(url||n.ip||tr('уточняется'))+tr('. Открывайте его в той же домашней сети.'):tr('Сеть настройки: ')+(n.setup_ssid||'—')+tr('. Адрес: ')+(n.setup_ip||'192.168.4.1')+'.');if(wifiPending&&n.connected&&n.ssid===wifiPending)networkResult(tr('Прибор подключён к «')+n.ssid+tr('». Верните телефон в эту домашнюю сеть и откройте ссылку ниже. Если имя не открывается, используйте адрес http://')+n.ip+'/.',url);}
+$('phone-setup').addEventListener('click',async()=>{const b=$('phone-setup');b.disabled=true;feedback('phone-setup-feedback',tr('Открываем сеть настройки…'));try{await post('/api/wifi/setup',{});$('phone-instructions').hidden=false;feedback('phone-setup-feedback',tr('Сеть настройки включена. Имя сети и пароль смотрите на экране прибора.'));await loadStatus();}catch(e){feedback('phone-setup-feedback',e.message,true);}finally{b.disabled=false;}});
+$('input-hostname').addEventListener('blur',()=>{$('input-hostname').value=$('input-hostname').value.trim().toLowerCase();});
+function hex(value){return Number(value||0).toString(16).toUpperCase().padStart(4,'0');}
+function mqttControls(){const clear=$('mqtt-clear-password').checked;$('mqtt-password').disabled=clear;setText('mqtt-password-help',clear?tr('Пароль будет удалён после сохранения.'):(mqttHasPassword?tr('Пароль сохранён. '):tr('Пароль не задан. '))+tr('Пустое поле оставляет его без изменений. До 127 байт UTF-8.'));setText('mqtt-tls-note',$('mqtt-tls').checked?tr('TLS проверяет сертификат сервера. Обычно используют порт 8883.'):tr('Без TLS показания и пароль передаются серверу без шифрования. Обычно используют порт 1883.'));}
+function updateMqttStatus(){const s=mqttStatus,stale=mqttStatusTime&&Date.now()-mqttStatusTime>12000,labels={disabled:tr('Публикация выключена'),applying:tr('Применяем настройки'),waiting_wifi:tr('Ждём Wi-Fi'),waiting_clock:tr('Ждём синхронизацию часов для TLS'),connecting:tr('Подключаемся к серверу'),connected:tr('Соединение установлено'),error:tr('Ошибка соединения'),tls_error:tr('Ошибка TLS')};let text=mqttStatusError?tr('Не удалось обновить состояние MQTT. ')+mqttStatusError:stale?tr('Нет свежего состояния MQTT.'):s?(labels[s.state]||s.state||tr('Состояние неизвестно'))+(s.detail?' · '+tr(s.detail):''):tr('Состояние пока неизвестно.');setText('mqtt-status',text);$('mqtt-status').classList.toggle('error',!!mqttStatusError||!!stale||s?.state==='error'||s?.state==='tls_error');let age=finite(s?.last_publish_age_s)?s.last_publish_age_s+(Date.now()-mqttStatusTime)/1000:null;setText('mqtt-last-publish',!s?'':mqttStatusError||stale?tr('Данные о последней публикации пока недоступны.'):(age===null?tr('Публикаций ещё не было.'):tr('Последняя публикация: ')+(age<60?Math.floor(age)+tr(' с'):duration(age))+tr(' назад.'))+tr(' Отправлено: ')+(Number.isInteger(s.publish_count)?s.publish_count:0)+'.');}
+async function loadMqtt(){if(mqttBusy||mqttSaving)return;mqttBusy=true;const generation=mqttGeneration,revision=mqttRevision;try{const c=await api('/api/mqtt');if(generation!==mqttGeneration)return;if(typeof c.enabled!=='boolean'||typeof c.tls!=='boolean'||typeof c.host!=='string'||typeof c.username!=='string'||typeof c.topic_prefix!=='string'||typeof c.ca_cert!=='string'||typeof c.has_password!=='boolean'||!Number.isInteger(c.port)||!Number.isInteger(c.interval_s)||!c.status||typeof c.status.state!=='string'||typeof c.topics?.state!=='string'||typeof c.topics?.availability!=='string')throw Error(tr('Прибор вернул неполные настройки.'));mqttStatus=c.status;mqttStatusTime=Date.now();mqttStatusError='';mqttHasPassword=c.has_password;for(const [id,value] of [['mqtt-state-topic',c.topics.state],['mqtt-availability-topic',c.topics.availability]]){$(id).value=value;document.querySelector('[data-mqtt-copy="'+id+'"]').disabled=!value;}if(!mqttLoaded&&!mqttDirty&&revision===mqttRevision){$('mqtt-enabled').checked=c.enabled;$('mqtt-host').value=c.host;$('mqtt-port').value=c.port;$('mqtt-tls').checked=c.tls;$('mqtt-username').value=c.username;$('mqtt-prefix').value=c.topic_prefix;$('mqtt-interval').value=c.interval_s;$('mqtt-ca').value=c.ca_cert;mqttLoaded=true;$('mqtt-editor').disabled=false;feedback('mqtt-feedback',tr('Сохранённые настройки.'));}$('mqtt-retry').hidden=true;mqttControls();updateMqttStatus();}catch(e){if(generation!==mqttGeneration)return;mqttStatusError=e.message;updateMqttStatus();if(!mqttLoaded){$('mqtt-editor').disabled=true;$('mqtt-retry').hidden=false;feedback('mqtt-feedback',tr('Не удалось загрузить MQTT. ')+e.message,true);}}finally{mqttBusy=false;}}
+function mqttChanged(e){if(!e.target.closest('#mqtt-editor'))return;if(e.target.id==='mqtt-clear-password'&&e.target.checked)$('mqtt-password').value='';mqttDirty=true;mqttRevision++;mqttControls();feedback('mqtt-feedback',tr('Есть несохранённые изменения.'));}
+$('mqtt-form').addEventListener('input',mqttChanged);$('mqtt-form').addEventListener('change',mqttChanged);$('mqtt-retry').addEventListener('click',loadMqtt);
+function mqttValues(){const bytes=s=>new TextEncoder().encode(s).length,v={enabled:$('mqtt-enabled').checked?'true':'false',host:$('mqtt-host').value.trim(),port:$('mqtt-port').value,tls:$('mqtt-tls').checked?'true':'false',username:$('mqtt-username').value,password:$('mqtt-clear-password').checked?'':$('mqtt-password').value,clear_password:$('mqtt-clear-password').checked?'true':'false',topic_prefix:$('mqtt-prefix').value.trim(),interval_s:$('mqtt-interval').value,ca_cert:$('mqtt-ca').value.trim()};if((v.enabled==='true'&&!v.host)||bytes(v.host)>127||(v.host&&!v.host.split('.').every(label=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))))throw Error(tr('Укажите имя или IP-адрес сервера без протокола, порта и пути.'));if(!/^\d+$/.test(v.port)||Number(v.port)<1||Number(v.port)>65535)throw Error(tr('Порт: целое число от 1 до 65535.'));if(bytes(v.username)>63)throw Error(tr('Имя пользователя: не больше 63 байт UTF-8.'));if(bytes(v.password)>127)throw Error(tr('Пароль: не больше 127 байт UTF-8.'));if(v.password&&!v.username)throw Error(tr('Для пароля укажите пользователя.'));if(v.topic_prefix.length>95||!/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(v.topic_prefix))throw Error(tr('Префикс: до 95 латинских букв, цифр, дефисов, подчёркиваний и / между непустыми уровнями.'));if(!/^\d+$/.test(v.interval_s)||Number(v.interval_s)<5||Number(v.interval_s)>3600)throw Error(tr('Интервал: целое число от 5 до 3600 секунд.'));if(bytes(v.ca_cert)>4095||v.ca_cert&&!/^(?:-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+/=\s]+-----END CERTIFICATE-----\s*)+$/.test(v.ca_cert))throw Error(tr('Нужен CA-сертификат в PEM, до 4095 байт. Пустое поле использует ISRG Root X1.'));return v;}
+$('mqtt-form').addEventListener('submit',async e=>{e.preventDefault();if(!mqttLoaded||mqttSaving)return;let values;try{values=mqttValues();}catch(err){feedback('mqtt-feedback',err.message,true);return;}const revision=mqttRevision;mqttSaving=true;mqttGeneration++;$('save-mqtt').disabled=true;feedback('mqtt-feedback',tr('Сохраняем MQTT…'));try{await post('/api/mqtt',values);if(values.clear_password==='true')mqttHasPassword=false;else if(values.password)mqttHasPassword=true;if($('mqtt-password').value===values.password)$('mqtt-password').value='';if(revision===mqttRevision){mqttDirty=false;$('mqtt-clear-password').checked=false;feedback('mqtt-feedback',tr('MQTT сохранён. Состояние соединения обновится ниже.'));}else feedback('mqtt-feedback',tr('MQTT сохранён. Остались новые несохранённые изменения.'));mqttControls();}catch(err){feedback('mqtt-feedback',err.message,true);}finally{mqttSaving=false;$('save-mqtt').disabled=false;loadMqtt();}});
+all('[data-mqtt-copy]').forEach(b=>b.addEventListener('click',async()=>{const input=$(b.dataset.mqttCopy);if(!input.value)return;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(input.value);else{input.focus();input.select();if(!document.execCommand('copy'))throw Error();}notify(tr('Тема скопирована.'));}catch{input.focus();input.select();notify(tr('Тема выделена. Скопируйте её через меню браузера.'));}}));
+function sensorView(key){const s=current?.sensors?.[key];const offline=!lastSuccess||Date.now()-lastSuccess>12000;const age=(s?.age_s??Infinity)+(lastSuccess?(Date.now()-lastSuccess)/1000:0);const valid=!!s?.valid&&finite(s.value);return{s,offline,age,valid,stale:valid&&(offline||age>30)};}
+function updateGas(){['voc_index','nox_index'].forEach(key=>{const g=current?.gas,s=current?.sensors?.[key],elapsed=lastSuccess?(Date.now()-lastSuccess)/1000:Infinity,age=finite(s?.age_s)?s.age_s+elapsed:Infinity,valid=!!(g?.present&&g.ready&&g.fresh&&s?.valid&&finite(s.value)&&s.value>=1&&s.value<=500&&age<=5&&elapsed<=5),status=g?.status||'',error=/error|failed|invalid raw/i.test(status);let note=tr('Ожидание датчика');if(current){if(!g?.present)note=tr('SGP41 не подключён');else if(error)note=tr('Ошибка чтения SGP41');else if(status==='starting')note=tr('Запуск SGP41');else if(status==='conditioning')note=tr('Подготовка датчика');else if(elapsed>5||(g.ok_count>0&&age>5)||status==='stale')note=tr('Нет свежих данных');else if(!valid)note=tr('Прогрев алгоритма');else note=g.compensated?tr('С учётом влажности и температуры'):tr('Без компенсации температуры и влажности');}setText('value-'+key,valid?fmt(s.value,0):'—');setText('note-'+key,note);$('metric-'+key).classList.toggle('bad',!!g?.present&&error);$('metric-'+key).classList.toggle('stale',!valid);});}
+function pressureReading(s){
+ const adapted=!!s&&Object.prototype.hasOwnProperty.call(s,'display_value');
+ const value=adapted?s.display_value:s?.value;
+ const mmhg=adapted?(finite(s.display_mmhg)?s.display_mmhg:value/1.333223874):(finite(s?.mmhg)?s.mmhg:value/1.333223874);
+ return{value,mmhg,label:adapted&&s.reference==='sea_level'?tr('На уровне моря ≈'):tr('У прибора')};
+}
+function updateScale(key,value,base){
+ const scale=$('scale-'+key),ok=finite(value)&&value>=0;
+ let max=base;
+ while(ok&&value>max)max*=2;
+ scale.classList.toggle('empty',!ok);
+ if(scale.dataset.limit!==String(max)){
+   const labels=scale.querySelector('.scale-labels');labels.replaceChildren();
+   for(let i=0;i<5;i++){const tick=document.createElement('span');tick.textContent=String(i*max/4);labels.append(tick);}
+   scale.dataset.limit=String(max);
+ }
+ scale.style.setProperty('--fill',ok?Math.min(100,100*value/max)+'%':'0%');
+}
+function updatePrimary(){
+ const air=sensorView('co2'),light=sensorView('illuminance');
+ const ppm=air.valid&&!air.stale?air.s.value:null;
+ $('metric-co2').classList.toggle('elevated',ppm!==null&&ppm>=800);
+ updateScale('co2',ppm,1600);
+ const fresh=light.valid&&!light.offline&&light.age<=5&&light.s.value>=0&&light.s.value<=120000;
+ const lux=fresh?light.s.value:null;
+ setText('value-illuminance',fresh?fmt(lux,0):'—');
+ setText('note-illuminance',fresh?tr('На верхней панели'):current?tr('Нет свежих данных'):tr('Ожидание датчика'));
+ $('metric-illuminance').classList.toggle('stale',!!current&&!fresh);
+ updateScale('illuminance',lux,1000);
+}
+for(const el of all('.primary-readings a'))el.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const target=$(el.hash.slice(1));if(!target)return;
+ event.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
+});
+function updateMetrics(){metrics.forEach(m=>{const view=sensorView(m.key),{s,stale,age,offline}=view,pressure=m.key==='pressure'?pressureReading(s):null,valid=view.valid&&(!pressure||finite(pressure.value)),value=pressure?pressure.value:s?.value,card=$('metric-'+m.key);card.classList.toggle('bad',!!current&&!valid);card.classList.toggle('stale',stale);setText('value-'+m.key,valid?fmt(value,m.digits):'—');let note=tr('Ожидание датчика');if(current){if(!valid)note=m.key==='co2'&&s?.error_code?tr('Ошибка S8 · ')+hex(s.error_code):tr('Нет достоверных данных');else if(stale)note=(pressure?pressure.label+' · ':'')+(offline?tr('Нет связи · последнее значение'):tr('Данные устарели · ')+duration(age));else if(m.key==='co2')note=value>=800?tr('Пора проветрить'):tr('Ниже 800 ppm');else if(m.key==='temperature'||m.key==='humidity')note='SHT30';else note=pressure.label;}setText('note-'+m.key,note);if(pressure)setText('pressure-mmhg',valid?fmt(pressure.mmhg,1)+tr(' мм рт. ст.'):tr('— мм рт. ст.'));});}
+const icons={unknown:'<circle cx="24" cy="24" r="16"/><path d="M24 13v11l8 5"/>',rain_possible:'<path d="M11 27h26a9 9 0 0 0 0-18 11 11 0 0 0-21 4 7 7 0 0 0-5 14Z"/><path d="m15 33-3 6m13-6-3 6m13-6-3 6"/>',clearing:'<circle cx="24" cy="24" r="9"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4"/>',stable:'<path d="M8 24h32m-7-7 7 7-7 7M8 12h20M8 36h20"/>'};
+function updateTrend(){
+ const t=current?.pressure_trend||{},p=sensorView('pressure'),clockValid=!!current?.device?.clock_valid;
+ const ready=p.valid&&!p.stale&&clockValid,known=ready&&finite(t.delta_3h);
+ const weather=known&&Object.prototype.hasOwnProperty.call(icons,t.weather)?t.weather:'unknown';
+ const icon=$('weather-icon');icon.dataset.weather=weather;
+ icon.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[weather]+'</svg>';
+ const title={unknown:known?tr('Тенденция уточняется'):tr('Набираем историю'),rain_possible:tr('Возможны осадки'),clearing:tr('Возможно прояснение'),stable:tr('Без явной тенденции')};
+ let heading=title[weather],text=known?tr('По изменению давления за 3 часа'):tr('Для первой оценки нужны три часа наблюдений.');
+ if(current&&!clockValid){heading=tr('Ожидаем точное время');text=tr('После синхронизации часов оценка появится при наличии трёх часов наблюдений.');}
+ if(p.stale){heading=tr('Оценка временно недоступна');text=tr('Нужны свежие показания датчика.');}
+ if(!p.valid&&current){heading=tr('Нет данных о давлении');text=tr('Оценка появится после восстановления измерений.');}
+ setText('weather-title',heading);setText('weather-copy',text);
+ [3,6,24].forEach(h=>{const v=t['delta_'+h+'h'],el=$('delta-'+h);el.replaceChildren(document.createTextNode(ready&&finite(v)?(v>0?'+':'')+fmt(v,1)+' ':'— '));const unit=document.createElement('span');unit.textContent=tr('гПа');el.append(unit);});
+}
+function kv(id,rows){const target=$(id);target.replaceChildren();rows.forEach(([k,v])=>{const row=target.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=k;row.append(th);row.insertCell().textContent=v;});}
+function updateDiagnostics(){kv('sensor-info',metrics.map(m=>{const v=sensorView(m.key);return[m.label,v.valid?(v.stale?tr('Устаревшие данные'):tr('Данные поступают')):tr('Ошибка / нет данных')];}).concat([[tr('Освещённость'),$('value-illuminance').textContent==='—'?$('note-illuminance').textContent:tr('Данные поступают')],['VOC',$('value-voc_index').textContent==='—'?$('note-voc_index').textContent:tr('Данные поступают')],['NOx',$('value-nox_index').textContent==='—'?$('note-nox_index').textContent:tr('Данные поступают')],['S8 MeterStatus','0x'+hex(current.sensors?.co2?.error_code)],['S8 RAW',finite(current.sensors?.co2?.raw)?String(current.sensors.co2.raw):'—']]));}
+function updateDevice(){if(!current)return;const d=current.device||{},n=current.network||{},h=current.history||{};kv('device-info',[[tr('Название'),d.name||'—'],[tr('Версия'),d.version||'—'],['ID',d.id||'—'],[tr('Работает'),duration(d.uptime_s)],['Wi-Fi',n.connected?n.ssid||tr('Подключён'):tr('Не подключён')],[tr('Адрес в сети'),n.connected?n.ip||'—':'—'],[tr('Сигнал Wi-Fi'),n.connected&&finite(n.rssi)?n.rssi+' dBm':'—'],[tr('Сеть настройки'),n.setup_ssid||'—'],[tr('Адрес настройки'),n.setup_ip||'—'],[tr('Часы'),d.clock_valid?dateText(d.epoch,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' '+tzText():tr('Не синхронизированы')],[tr('Свободная RAM'),finite(d.free_heap)?fmt(d.free_heap/1024,0)+tr(' КБ'):'—']]);kv('history-info',[[tr('Сохранено записей'),fmt(h.count,0)],[tr('Максимум записей'),fmt(h.capacity,0)],[tr('Занято историей'),finite(h.used_bytes)?fmt(h.used_bytes/1024,1)+tr(' КБ'):'—'],[tr('Записей без времени'),fmt(h.unsynced_count,0)],[tr('Глубина истории'),tr('До 7 суток при записи раз в минуту')]]);updateDiagnostics();setText('wifi-summary',n.connected?tr('Сейчас подключён к «')+n.ssid+tr('». Можно выбрать другую сеть.'):tr('Подключите прибор к своей сети, чтобы смотреть показания с телефона.'));updateNetwork();}
+function updateConnection(){const age=lastSuccess?Date.now()-lastSuccess:Infinity,online=age<12000;const dot=$('connection-dot');dot.className='dot'+(online?' live':lastSuccess?' bad':'');setText('connection-text',online?tr('Прибор на связи'):lastSuccess?tr('Нет связи'):tr('Подключение…'));$('connection-notice').hidden=online||networkFailures<2;setText('updated-label',online?tr('Обновлено ')+dateText(lastSuccess/1000):lastSuccess?tr('Показания не обновляются'):tr('Ожидание показаний'));setText('top-time',current?.device?.clock_valid?dateText(epochNow()):'');updateMetrics();updatePrimary();updateGas();if(!$('panel-device').hidden)updateDiagnostics();updateTrend();updateDisplayRuntime();updateLightAlerts();updateBoardLightLive();}
+async function loadStatus(){if(statusBusy||ota.busy)return;statusBusy=true;const languageAtRequest=languageRevision;try{const data=await api('/api/status');current=data;lastSuccess=Date.now();lastDeviceEpoch=data.device?.epoch||0;networkFailures=0;receiveLanguage(data.device,languageAtRequest);setText('device-name',data.device?.name||'Nitroid Air');setText('ota-version',data.device?.version||'—');document.title=(data.device?.name||'Nitroid Air')+tr(' · домашний монитор');$('clock-notice').hidden=!!data.device?.clock_valid;syncDisplaySettings(data.display||{});updateDevice();updateConnection();if(!settingsLoaded)loadSettings();if(!lightLoaded)loadLightRules();if(!lastHistoryFetch||Date.now()-lastHistoryFetch>60000)loadHistory();}catch(e){networkFailures++;updateConnection();}finally{statusBusy=false;}}
+let lightRulesDraft={version:1,enabled:false,rules:[]},lightDirty=false,lightLoaded=false,lightLoading=false,lightRevision=0;
+const lightPresets={room:{threshold_lux:150,get text(){return tr('Мало света для комнаты')}},study:{threshold_lux:300,get text(){return tr('Добавьте света для учёбы')}},reading:{threshold_lux:500,get text(){return tr('Добавьте света для чтения и письма')}}};
+function renderLightRules(){const list=$('light-rule-list');list.replaceChildren();$('light-rules-enabled').checked=!!lightRulesDraft.enabled;lightRulesDraft.rules.forEach((rule,index)=>{const row=document.createElement('div');row.className='light-rule';row.innerHTML='<div class="switch-row"><label class="switch-text"><input type="checkbox" data-rule="enabled"> <span></span></label><button type="button" class="button rule-remove">'+tr('Удалить')+'</button></div><div class="light-rule-condition"><div class="field"><label>'+tr('Условие')+'<select data-rule="op"><option value="lt">'+tr('Ниже')+'</option><option value="gt">'+tr('Выше')+'</option></select></label></div><div class="field"><label>'+tr('Порог, лк')+'<input type="number" data-rule="lux" min="0" max="120000" step="1" required></label></div></div><div class="field"><label>'+tr('Текст подсказки')+'<input type="text" data-rule="text" required maxlength="128" autocomplete="off"></label><small>'+tr('До 64 символов и 128 байт UTF-8.')+'</small></div>';row.querySelector('.switch-text span').textContent=tr('Правило ')+(index+1);row.querySelector('[data-rule="enabled"]').checked=!!rule.enabled;row.querySelector('[data-rule="op"]').value=rule.op;row.querySelector('[data-rule="lux"]').value=rule.threshold_lux;row.querySelector('[data-rule="text"]').value=rule.text;row.querySelector('.rule-remove').addEventListener('click',()=>{readLightDraft();lightRulesDraft.rules.splice(index,1);markLightDirty();renderLightRules();});list.append(row);});$('light-rules-empty').hidden=lightRulesDraft.rules.length>0;setText('light-rule-count',lightRulesDraft.rules.length+tr(' из 6'));$('light-rule-add').disabled=lightRulesDraft.rules.length>=6;all('[data-light-preset]').forEach(b=>b.disabled=lightRulesDraft.rules.length>=6);}
+function readLightDraft(){lightRulesDraft.enabled=$('light-rules-enabled').checked;lightRulesDraft.rules=all('#light-rule-list .light-rule').map(row=>({enabled:row.querySelector('[data-rule="enabled"]').checked,op:row.querySelector('[data-rule="op"]').value,threshold_lux:row.querySelector('[data-rule="lux"]').value,text:row.querySelector('[data-rule="text"]').value}));}
+function markLightDirty(){lightDirty=true;lightRevision++;feedback('light-rules-feedback',tr('Есть несохранённые изменения.'));}
+function addLightRule(preset){if(!lightLoaded||lightRulesDraft.rules.length>=6)return;readLightDraft();lightRulesDraft.rules.push({enabled:true,op:'lt',threshold_lux:'',text:'',...preset});markLightDirty();renderLightRules();}
+$('light-rule-add').addEventListener('click',()=>addLightRule({}));all('[data-light-preset]').forEach(b=>b.addEventListener('click',()=>addLightRule(lightPresets[b.dataset.lightPreset])));
+$('light-rules-form').addEventListener('input',()=>{readLightDraft();markLightDirty();});$('light-rules-form').addEventListener('change',()=>{readLightDraft();markLightDirty();});
+async function loadLightRules(){if(lightLoading)return;lightLoading=true;try{const c=await api('/api/light-rules');if(lightDirty)return;if(c.version!==1||!Array.isArray(c.rules)||c.rules.length>6)throw Error(tr('Не удалось прочитать правила.'));lightRulesDraft=c;lightLoaded=true;renderLightRules();$('light-rules-editor').disabled=false;}catch(e){feedback('light-rules-feedback',e.message,true);}finally{lightLoading=false;}}
+function updateLightAlerts(){const status=current?.light_alerts,light=current?.sensors?.illuminance,online=lastSuccess&&Date.now()-lastSuccess<12000,valid=online&&status?.valid&&light?.valid&&finite(light.value)&&(light.age_s||0)+(Date.now()-lastSuccess)/1000<=5;const active=valid&&status.enabled&&Array.isArray(status.active)?status.active:[];let caption=!status?tr('Ждём состояние подсказок…'):!status.enabled?tr('Подсказки отключены.'):!valid?tr('Нет свежих данных о свете. Подсказки пока не выводятся.'):active.length?tr('Активных подсказок: ')+active.length+'.':tr('Условия правил пока не сработали.');if(valid)caption=fmt(light.value,0)+tr(' лк · ')+caption;setText('light-rules-live',caption);const target=$('light-alerts');target.replaceChildren();target.hidden=active.length===0;if(active.length){const list=document.createElement('ul');list.className='light-alert-list';active.forEach(rule=>{const item=document.createElement('li');item.textContent=rule.text;list.append(item);});target.append(list);}}
+$('light-rules-form').addEventListener('submit',async e=>{e.preventDefault();if(!lightLoaded)return;readLightDraft();const revision=lightRevision,values={version:'1',enabled:lightRulesDraft.enabled?'true':'false',count:String(lightRulesDraft.rules.length)};for(let i=0;i<lightRulesDraft.rules.length;i++){const rule=lightRulesDraft.rules[i],text=rule.text.trim(),threshold=Number(rule.threshold_lux);if(rule.threshold_lux===''||!Number.isInteger(threshold)||threshold<0||threshold>120000){feedback('light-rules-feedback',tr('Правило ')+(i+1)+tr(': порог от 0 до 120000 лк, целое число.'),true);return;}if(!text||Array.from(text).length>64||new TextEncoder().encode(text).length>128||/[\x00-\x1f\x7f]/.test(text)){feedback('light-rules-feedback',tr('Правило ')+(i+1)+tr(': текст до 64 символов и 128 байт, без переводов строки.'),true);return;}values['r'+i+'_enabled']=rule.enabled?'true':'false';values['r'+i+'_op']=rule.op;values['r'+i+'_lux']=String(threshold);values['r'+i+'_text']=text;}const button=$('save-light-rules');button.disabled=true;try{await post('/api/light-rules',values);if(lightRevision===revision)lightDirty=false;feedback('light-rules-feedback',lightDirty?tr('Сохранено. Остались новые несохранённые изменения.'):tr('Подсказки сохранены.'));if(!lightDirty)await loadLightRules();await loadStatus();}catch(err){feedback('light-rules-feedback',err.message,true);}finally{button.disabled=false;}});
+function updateDisplayControls(){const available=displayCapabilities.brightness_available!==false,mode=Number($('distance-mode').value),d=optics?.vl53l0x,ready=!!(opticsSuccess&&Date.now()-opticsSuccess<=4000&&d?.present&&d?.ready);$('brightness').disabled=!available||mode!==4;$('auto-min-brightness').disabled=!available||displayCapabilities.auto_available!==true||mode===4;setText('auto-min-value',$('auto-min-brightness').value+' %');const descriptions={1:tr('Дальномер выключен. VEML7700 автоматически регулирует яркость.'),2:tr('Дальномер только показывает расстояние. VEML7700 автоматически регулирует яркость.'),3:tr('Проход ладони на расстоянии до 15 см переключает экран. Уберите ладонь перед следующим проходом. Яркость регулирует VEML7700.'),4:tr('Проход ладони до 15 см переключает экран. Для яркости задержите ладонь в 20–40 см примерно на секунду до «Яркость»: 20 см — 1 %, 40 см — 100 %. Можно использовать ползунок. После регулировки уберите руку в сторону на 1–2 с, затем сделайте отдельный проход. Расстояния — по показаниям экрана.')};let text=descriptions[mode]||'';if(mode!==1&&!ready)text+=tr(' Дальномер недоступен. После проверки подключения перезапустите прибор. Выбранный режим можно сохранить.');if(mode===4&&!available)text+=tr(' Регулировка яркости недоступна для этого экрана.');setText('mode-caption',text);setText('brightness-value',$('brightness').value+' %');updateDisplayRuntime();}
+function updateOptics(){const d=optics?.vl53l0x,recent=opticsSuccess&&Date.now()-opticsSuccess<=4000,enabled=optics?.distance_enabled===true,running=optics?.distance_running===true,valid=recent&&enabled&&running&&d?.present&&d?.ready&&d?.valid&&finite(d.distance_mm);setText('distance-value',valid?fmt(d.distance_mm/10,1)+tr(' см'):'—');setText('distance-note',!recent?tr('Нет свежих данных о расстоянии.'):!enabled?(!d?.ready?tr('Нет подтверждения остановки · ')+(d?.status||tr('нет связи')):running?tr('Останавливаем измерение…'):tr('Дальномер выключен · режим 1.')):!d?.present?tr('VL53L0X не подключён.'):!d?.ready?tr('Дальномер недоступен · ')+(d.status||tr('нет связи')):!running?tr('Дальномер запускается.'):!valid?tr('Расстояние недоступно · ')+(d.status||tr('нет достоверного измерения')):tr('Расстояние до объекта перед датчиком.'));const apds=optics?.apds9960;setText('apds-diagnostic',!recent?tr('APDS-9960: нет свежих данных.'):apds?.present?'APDS-9960: '+(apds.status||tr('подключён'))+tr(' · управление через VL53L0X.'):tr('APDS-9960 не подключён.'));updateDisplayControls();}
+async function loadOptics(){if(opticsBusy)return;opticsBusy=true;try{optics=await api('/api/optics');opticsSuccess=Date.now();}catch(e){opticsSuccess=0;}finally{opticsBusy=false;updateOptics();}}
+function updateBoardLightControls(){const co2=$('board-light-mode').value==='co2';$('board-light-color-field').hidden=co2;$('board-light-color').disabled=co2;setText('board-light-mode-help',co2?tr('Ниже 800 ppm зелёный, от 800 красный. При ошибке S8 или устаревших данных светодиод гаснет.'):tr('Выбранный цвет сохраняется при смене режима.'));}
+function updateBoardLightLive(){const l=boardLightSaved;if(!l||!boardLightAvailable)return;const v=sensorView('co2');let text;if(v.offline)text=tr('Нет связи: состояние подсветки неизвестно.');else if(!l.on)text=tr('Подсветка выключена.');else if(l.mode!=='co2')text=tr('Свой цвет, яркость ')+l.brightness+' %.';else if(!v.valid||v.age>=5||v.s.error_code||v.s.value>10000)text=tr('Нет свежих данных S8: индикатор погашен.');else text='CO₂: '+(v.s.value<800?tr('зелёный'):tr('красный'))+tr(', яркость ')+l.brightness+' %.';setText('board-light-live',text);}
+async function loadBoardLight(){if(boardLightLoading||boardLightDirty)return;boardLightLoading=true;const revision=boardLightRevision;try{const light=await api('/api/board-light');if(boardLightDirty||revision!==boardLightRevision)return;boardLightAvailable=light.available===true;boardLightLoaded=true;boardLightSaved=light;$('board-light-editor').disabled=!boardLightAvailable;$('board-light-on').checked=light.on===true;$('board-light-brightness').value=light.brightness??15;$('board-light-mode').value=light.mode==='co2'?'co2':'manual';$('board-light-color').value=/^[0-9a-f]{6}$/i.test(light.color)?'#'+light.color:'#2080ff';setText('board-light-value',$('board-light-brightness').value+' %');updateBoardLightControls();updateBoardLightLive();feedback('board-light-feedback',boardLightAvailable?tr('Сохранённые настройки. Подсветка управляется отдельно от яркости экрана.'):tr('Подсветка платы недоступна.'));}catch(e){if(!boardLightLoaded)$('board-light-editor').disabled=true;feedback('board-light-feedback',tr('Не удалось загрузить подсветку. ')+e.message,true);}finally{boardLightLoading=false;}}
+function boardLightChanged(){boardLightDirty=true;boardLightRevision++;setText('board-light-value',$('board-light-brightness').value+' %');updateBoardLightControls();feedback('board-light-feedback',tr('Есть несохранённые изменения.'));}
+$('board-light-form').addEventListener('input',boardLightChanged);$('board-light-form').addEventListener('change',boardLightChanged);
+$('board-light-form').addEventListener('submit',async e=>{e.preventDefault();if(!boardLightLoaded||!boardLightAvailable)return;const button=$('save-board-light'),revision=boardLightRevision,values={on:$('board-light-on').checked?'true':'false',brightness:$('board-light-brightness').value,color:$('board-light-color').value.slice(1),mode:$('board-light-mode').value};button.disabled=true;try{await post('/api/board-light',values);boardLightSaved={...values,on:values.on==='true',brightness:Number(values.brightness)};updateBoardLightLive();if(revision===boardLightRevision){boardLightDirty=false;feedback('board-light-feedback',tr('Подсветка сохранена.'));}else feedback('board-light-feedback',tr('Сохранено. Остались новые несохранённые изменения.'));}catch(err){feedback('board-light-feedback',err.message,true);}finally{button.disabled=false;}});
+function syncDisplaySettings(d){displayCapabilities={...displayCapabilities,...d};if(settingsLoaded&&!settingsDirty){if(typeof d.on==='boolean')$('screen-on').checked=d.on;if(Number.isInteger(d.distance_mode)&&d.distance_mode>=1&&d.distance_mode<=4)$('distance-mode').value=String(d.distance_mode);if(finite(d.brightness))$('brightness').value=d.brightness;if(finite(d.auto_min_brightness))$('auto-min-brightness').value=d.auto_min_brightness;if(d.pressure_unit)$('pressure-unit').value=d.pressure_unit==='mmhg'?'mmhg':'hpa';if(d.pressure_reference)$('pressure-reference').checked=d.pressure_reference==='sea_level';if(finite(d.pressure_altitude_m))$('pressure-altitude-m').value=d.pressure_altitude_m;}updateDisplayControls();}
+function updateDisplayRuntime(){const d=current?.display||{},light=current?.sensors?.illuminance,online=lastSuccess&&Date.now()-lastSuccess<12000,lightFresh=online&&light?.valid&&finite(light.value)&&(light.age_s||0)+(Date.now()-lastSuccess)/1000<=5;const lux=lightFresh?' · '+fmt(light.value,0)+tr(' лк'):'',level=finite(d.effective_brightness)?d.effective_brightness:d.brightness;let text=tr('Загружаем состояние экрана…');if(current){if(!online)text=tr('Нет связи с прибором. Текущая яркость неизвестна.');else if(d.on===false)text=tr('Экран погашен')+lux+'.';else if(displayCapabilities.brightness_available===false)text=tr('Регулировка яркости для этого экрана недоступна.');else if(d.auto_brightness&&displayCapabilities.auto_available){text=d.auto_active&&lightFresh?tr('Сейчас: автояркость ')+fmt(level,0)+' %'+lux+'.':!lightFresh?tr('Ждём датчик света. Пока ручная яркость ')+fmt(level,0)+' %.':tr('Автояркость настраивается. Сейчас ')+fmt(level,0)+' %'+lux+'.';}else text=tr('Сейчас: ручная яркость ')+fmt(level,0)+' %'+lux+'.';}if(settingsDirty)text+=tr(' Изменения вступят в силу после сохранения.');setText('auto-caption',text);}
+async function loadSettings(){const languageAtRequest=languageRevision;try{const s=await api('/api/settings');receiveLanguage(s,languageAtRequest);if(settingsDirty)return;settingsLoaded=true;offset=Number(s.utc_offset_min??240);$('input-name').value=s.name||current?.device?.name||'Nitroid Air';$('input-hostname').value=s.hostname||current?.network?.hostname||'nitroid-air';$('screen-on').checked=!!s.screen_on;$('distance-mode').value=String(s.distance_mode??3);$('brightness').value=s.brightness??40;$('auto-min-brightness').value=s.auto_min_brightness??1;$('pressure-unit').value=s.pressure_unit==='mmhg'?'mmhg':'hpa';$('pressure-reference').checked=s.pressure_reference==='sea_level';$('pressure-altitude-m').value=finite(s.pressure_altitude_m)?s.pressure_altitude_m:0;displayCapabilities={...displayCapabilities,...s};updateDisplayControls();if(!all('#timezone option').some(o=>Number(o.value)===offset)){const opt=new Option(tzText(),offset);$('timezone').add(opt);}$('timezone').value=String(offset);setText('footer-timezone',tr('Время: ')+tzText());updateDevice();drawCharts();}catch(e){feedback('settings-feedback',tr('Не удалось загрузить настройки. ')+e.message,true);}}
+function settingsChanged(e){if(e?.target?.closest('#pressure-floor-helper')){feedback('pressure-calculator-feedback','');return;}if(e?.target?.id==='pressure-altitude-m')feedback('pressure-calculator-feedback','');settingsDirty=true;settingsRevision++;updateDisplayControls();}
+$('settings-form').addEventListener('input',settingsChanged);$('settings-form').addEventListener('change',settingsChanged);
+$('pressure-calculate').addEventListener('click',()=>{
+ const number=id=>{const text=$(id).value.trim().replace(',','.');return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)?Number(text):NaN;};
+ const ground=number('pressure-ground-m'),floor=number('pressure-floor'),height=number('pressure-floor-height-m'),above=number('pressure-above-floor-m');
+ if(!finite(ground)||ground< -500||ground>5000){feedback('pressure-calculator-feedback',tr('Укажите известную высоту земли от −500 до 5000 м.'),true);return;}
+ if(!Number.isInteger(floor)||floor<1||!finite(height)||height<=0||!finite(above)||above<0){feedback('pressure-calculator-feedback',tr('Этаж: целое число от 1; высота этажа больше 0; высота над полом не меньше 0.'),true);return;}
+ const raw=ground+(floor-1)*height+above;
+ if(!finite(raw)||raw< -500||raw>5000){feedback('pressure-calculator-feedback',tr('Полученная высота выходит за диапазон от −500 до 5000 м.'),true);return;}
+ const result=Math.round(raw*10)/10;$('pressure-altitude-m').value=String(result);settingsChanged();feedback('pressure-calculator-feedback',tr('Подставлено ')+fmt(result,1)+tr(' м. Сохраните настройки.'));
+});
+$('settings-form').addEventListener('submit',async e=>{e.preventDefault();const altitude=$('pressure-altitude-m').valueAsNumber,altitudeText=$('pressure-altitude-m').value,reference=$('pressure-reference').checked?'sea_level':'station';if(!/^[+-]?(?:\d+(?:\.\d)?|\.\d)$/.test(altitudeText)||!finite(altitude)||altitude< -500||altitude>5000||Math.abs(altitude*10-Math.round(altitude*10))>1e-6||!['station','sea_level'].includes(reference)){feedback('settings-feedback',tr('Высота: от −500 до 5000 м с шагом 0,1 м.'),true);$('pressure-altitude-m').focus();return;}const hostname=$('input-hostname').value.trim().toLowerCase();if(!validHostname(hostname)){feedback('settings-feedback',tr('Адрес: 1–31 латинские буквы, цифры и дефисы внутри имени. Нужна хотя бы одна буква; localhost не подходит.'),true);$('input-hostname').focus();return;}$('input-hostname').value=hostname;if(new TextEncoder().encode($('input-name').value.trim()).length>32){feedback('settings-feedback',tr('Название слишком длинное: до 16 русских или 32 латинских букв.'),true);return;}const b=$('save-settings'),revision=settingsRevision,values={...pendingLanguage(),name:$('input-name').value.trim(),hostname,brightness:$('brightness').value,auto_min_brightness:$('auto-min-brightness').value,screen_on:$('screen-on').checked?'true':'false',distance_mode:$('distance-mode').value,pressure_unit:$('pressure-unit').value,pressure_reference:reference,pressure_altitude_m:String(altitude),utc_offset_min:$('timezone').value};b.disabled=true;feedback('settings-feedback',tr('Сохраняем…'));try{const result=await post('/api/settings',values);if(result.network_restart){wifiPending='';networkResult(tr('Адрес сохранён. Сеть переподключится через несколько секунд. В домашней сети откройте новую ссылку. Если вы в сети настройки, сначала завершите подключение прибора к домашнему Wi-Fi.'),localUrl(result));}if(settingsRevision===revision){settingsDirty=false;feedback('pressure-calculator-feedback','');}offset=Number(values.utc_offset_min);feedback('settings-feedback',settingsDirty?tr('Настройки сохранены. Остались новые несохранённые изменения.'):tr('Настройки сохранены.'));setText('footer-timezone',tr('Время: ')+tzText());await loadStatus();updateDisplayControls();drawCharts();}catch(err){feedback('settings-feedback',err.message,true);}finally{b.disabled=false;}});
+all('.sync-time').forEach(b=>b.addEventListener('click',async()=>{all('.sync-time').forEach(x=>x.disabled=true);try{await post('/api/time',{epoch:Math.floor(Date.now()/1000)});notify(tr('Время установлено с этого устройства.'));await loadStatus();loadHistory();}catch(e){notify(e.message);}finally{all('.sync-time').forEach(x=>x.disabled=false);}}));
+$('reset-trend').addEventListener('click',async()=>{const b=$('reset-trend');b.disabled=true;try{await post('/api/trend/reset',{});feedback('trend-feedback',tr('Наблюдение начато заново. Первая оценка появится через 3 часа.'));await loadStatus();}catch(e){feedback('trend-feedback',e.message,true);}finally{b.disabled=false;}});
+function getRange(){if(hours==='custom'&&customRange)return customRange;const end=Math.floor(epochNow());return{from:end-Number(hours)*3600,to:end};}
+function updatePeriod(){const r=range;setText('period-caption',dateText(r.from,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' — '+dateText(r.to,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));$('export-csv').href='/api/export.csv?'+new URLSearchParams({from:r.from,to:r.to});}
+all('[data-hours]').forEach(b=>b.addEventListener('click',()=>{all('[data-hours]').forEach(x=>x.setAttribute('aria-pressed',x===b));const value=b.dataset.hours;$('range-form').hidden=value!=='custom';if(value==='custom'){if(!$('date-from').value){const r=getRange();$('date-from').value=inputDate(r.from);$('date-to').value=inputDate(r.to);}return;}hours=Number(value);customRange=null;loadHistory();}));
+$('range-form').addEventListener('submit',e=>{e.preventDefault();const from=parseDate($('date-from').value),to=parseDate($('date-to').value);if(!finite(from)||!finite(to)||from>=to){feedback('range-error',tr('Конец должен быть позже начала.'),true);return;}feedback('range-error','');hours='custom';customRange={from:Math.floor(from),to:Math.floor(to)};loadHistory();});
+function renderHistoryNotice(){
+ if(historyError){$('history-notice').querySelector('p').textContent=tr('Не удалось обновить историю. ');return;}
+ const unknown=Number(historyData.unsynced_count||0),hasAny=historyData.points.some(p=>finite(p.t)),notice=$('history-notice');notice.hidden=!unknown&&hasAny;notice.className='notice subtle';notice.querySelector('p').textContent=unknown?language==='en'?`There are ${unknown} records without timestamps. Download the full CSV in the Device tab to see them. Charts include only timestamped records.`:`Есть записи без календарного времени (${unknown}). Они доступны в полной выгрузке CSV в разделе «Устройство»; на графике показаны только записи с известным временем.`:tr('За этот период ещё нет записей. Первая точка появится после минуты измерений.');
+}
+async function loadHistory(){if(historyBusy){historyQueued=true;return;}historyBusy=true;range=getRange();updatePeriod();try{const data=await api('/api/history?'+new URLSearchParams({...range,max:600}));historyData={...data,points:Array.isArray(data.points)?data.points:[]};historyError=false;lastHistoryFetch=Date.now();renderHistoryNotice();drawCharts();}catch(e){historyError=true;$('history-notice').hidden=false;$('history-notice').className='notice error';$('history-notice').querySelector('p').textContent=tr('Не удалось обновить историю. ')+e.message;drawCharts();}finally{historyBusy=false;if(historyQueued){historyQueued=false;loadHistory();}}}
+function buildChartCards(){
+ $('charts').replaceChildren(); chartStates={};
+const chartOrder=['co2','illuminance_lux','temperature','humidity','voc_index','nox_index','pressure'];
+chartOrder.map(k=>historyMetrics.find(m=>m.key===k)).forEach(m=>{const card=document.createElement('article');card.className='card chart-card'+(m.sparse?' chart-light':'');card.innerHTML='<div class="chart-title"><span><i class="chart-swatch" style="background:'+m.color+'"></i>'+m.label+' <span class="unit">'+m.unit+'</span></span><span class="chart-stat" id="stats-'+m.key+'">—</span></div><div class="chart-wrap"><canvas id="chart-'+m.key+'" role="img" aria-label="'+tr('История: ')+m.label+'" tabindex="0"></canvas><div class="chart-empty" id="empty-'+m.key+'">'+tr('Загружаем историю…')+'</div><div class="chart-tooltip" id="tip-'+m.key+'" hidden></div></div>'+(m.key==='pressure'?'<p class="chart-foot" id="pressure-history-reference">'+tr('Давление у прибора, без приведения к уровню моря.')+'</p>':m.sparse?'<p class="chart-foot">'+tr('Среднее за 30 минут. Время: конец последнего учтённого интервала.')+'</p>':'');$('charts').append(card);const c=$('chart-'+m.key);c.addEventListener('pointermove',e=>showTooltip(m,e));c.addEventListener('pointerleave',()=>hideTooltip(m));c.addEventListener('blur',()=>hideTooltip(m));c.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Escape'].includes(e.key))return;e.preventDefault();if(e.key==='Escape'){hideTooltip(m);return;}const s=chartStates[m.key];if(!s?.points.length)return;let i=s.focusIndex??s.points.length-1;i=Math.max(0,Math.min(s.points.length-1,i+(e.key==='ArrowLeft'?-1:1)));s.focusIndex=i;tooltipPoint(m,s.points[i]);});});
+}
+buildChartCards();
+function drawCharts(){if($('panel-monitor').hidden)return;historyMetrics.forEach(drawChart);}
+function historySeries(m){
+ const allPoints=historyData.points.filter(p=>finite(p.t)&&p.t>=range.from&&p.t<=range.to).sort((a,b)=>a.t-b.t);
+ const step=Math.max(60,Number(historyData.effective_interval_s||historyData.interval_s)||60),gapLimit=Math.max(90,step*1.8),sampleStep=Math.max(1800,Number(historyData.illuminance_interval_s)||1800);
+ const valid=p=>finite(p[m.key])&&(!finite(m.min)||p[m.key]>=m.min)&&(!finite(m.max)||p[m.key]<=m.max);
+ const points=[],segments=[];let segment=[],previous=null;
+ const flush=()=>{if(segment.length){segments.push(segment);segment=[];}};
+ for(const source of allPoints){
+  const discontinuity=source.gap_before===true||(previous&&(source.session!==previous.session||source.t-previous.t>gapLimit||source.t<=previous.t));
+  if(discontinuity||(m.sparse&&source.illuminance_gap===true))flush();
+  previous=source;
+  if(!valid(source)){
+   if(!m.sparse||source.illuminance_expected===true||source[m.key]!=null)flush();
+   continue;
+  }
+  const t=m.sparse&&Object.prototype.hasOwnProperty.call(source,'illuminance_t')?source.illuminance_t:source.t;
+  if(!finite(t)||t<range.from||t>range.to){flush();continue;}
+  const point=m.sparse?{...source,t}:source,last=segment[segment.length-1];
+  if(m.sparse&&last&&(t<=last.t||t-last.t>Math.max(sampleStep,step)*1.5))flush();
+  segment.push(point);points.push(point);
+  if(m.sparse&&source.illuminance_gap===true)flush();
+ }
+ flush();return{points,segments};
+}
+function drawChart(m){const canvas=$('chart-'+m.key),rect=canvas.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=rect.height,L=m.sparse?64:49,R=12,T=17,B=29,pw=w-L-R,ph=h-T-B,{points,segments}=historySeries(m);const empty=$('empty-'+m.key);empty.hidden=!!points.length;empty.textContent=historyError?tr('История недоступна'):tr('Для этого периода нет данных');setText('stats-'+m.key,points.length?tr('мин ')+fmt(Math.min(...points.map(p=>p[m.key])),m.digits)+tr(' · макс ')+fmt(Math.max(...points.map(p=>p[m.key])),m.digits):'—');canvas.setAttribute('aria-label',language==='en'?(points.length?`${m.label}, ${points.length} readings. Minimum ${fmt(Math.min(...points.map(p=>p[m.key])),m.digits)}, maximum ${fmt(Math.max(...points.map(p=>p[m.key])),m.digits)} ${m.unit}. Use the left and right arrow keys to explore readings.`:`${m.label}. No data for this period.`):(points.length?`${m.label}: ${points.length} точек. Минимум ${fmt(Math.min(...points.map(p=>p[m.key])),m.digits)}, максимум ${fmt(Math.max(...points.map(p=>p[m.key])),m.digits)} ${m.unit}. Стрелки влево и вправо — значения.`:`${m.label}: нет данных за период.`));let min=points.length?Math.min(...points.map(p=>p[m.key])):0,max=points.length?Math.max(...points.map(p=>p[m.key])):1;const span=Math.max(max-min,m.minSpan),mid=(max+min)/2;min=mid-span*.65;max=mid+span*.65;if(finite(m.min))min=Math.max(m.min,min);if(finite(m.max))max=Math.min(m.max,max);if(max<=min)max=min+1;const x=t=>L+(t-range.from)/Math.max(1,range.to-range.from)*pw,y=v=>T+(max-v)/(max-min)*ph;ctx.font='11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';ctx.fillStyle='#546976';ctx.strokeStyle='#dfe6ea';ctx.lineWidth=1;for(let i=0;i<4;i++){const py=T+i*ph/3;ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(w-R,py);ctx.stroke();if(points.length){ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(fmt(max-i*(max-min)/3,m.sparse?0:m.digits),L-8,py);}}ctx.textBaseline='top';for(let i=0;i<4;i++){const t=range.from+(range.to-range.from)*i/3;ctx.textAlign=i===0?'left':i===3?'right':'center';ctx.fillText(dateText(t,range.to-range.from>48*3600?{day:'2-digit',month:'2-digit'}:{hour:'2-digit',minute:'2-digit'}),L+pw*i/3,h-18);}ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();for(const seg of segments){if(m.sparse){for(const p of seg){ctx.beginPath();ctx.arc(x(p.t),y(p[m.key]),2.5,0,Math.PI*2);ctx.fillStyle=m.color;ctx.fill();}}else if(seg.length>1){ctx.beginPath();seg.forEach((p,i)=>i?ctx.lineTo(x(p.t),y(p[m.key])):ctx.moveTo(x(p.t),y(p[m.key])));ctx.lineTo(x(seg[seg.length-1].t),T+ph);ctx.lineTo(x(seg[0].t),T+ph);ctx.closePath();const gradient=ctx.createLinearGradient(0,T,0,T+ph);gradient.addColorStop(0,m.color+'15');gradient.addColorStop(1,m.color+'02');ctx.fillStyle=gradient;ctx.fill();ctx.beginPath();seg.forEach((p,i)=>i?ctx.lineTo(x(p.t),y(p[m.key])):ctx.moveTo(x(p.t),y(p[m.key])));ctx.strokeStyle=m.color;ctx.lineWidth=1.9;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();}else{ctx.beginPath();ctx.arc(x(seg[0].t),y(seg[0][m.key]),2.3,0,Math.PI*2);ctx.fillStyle=m.color;ctx.fill();}}ctx.restore();chartStates[m.key]={points,segments,x,y,w,h};}
+function tooltipPoint(m,p){const s=chartStates[m.key],tip=$('tip-'+m.key);tip.replaceChildren(document.createTextNode(dateText(p.t,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})));const value=document.createElement('strong');value.textContent=fmt(p[m.key],m.digits)+' '+m.unit;tip.append(value);tip.hidden=false;tip.style.left=Math.max(3,Math.min(s.w-tip.offsetWidth-3,s.x(p.t)-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,s.y(p[m.key])-57)+'px';}
+function showTooltip(m,e){const s=chartStates[m.key];if(!s?.points.length)return;const rect=e.currentTarget.getBoundingClientRect(),px=e.clientX-rect.left;let p=s.points[0];for(const candidate of s.points)if(Math.abs(s.x(candidate.t)-px)<Math.abs(s.x(p.t)-px))p=candidate;tooltipPoint(m,p);}
+function hideTooltip(m){$('tip-'+m.key).hidden=true;}
+function securityLabel(secure,rssi){return (secure?tr('С паролем'):tr('Открытая'))+' · '+(rssi>-60?tr('сильный'):rssi>-75?tr('средний'):tr('слабый'));}
+async function scanNetworks(generation,attempt=0){try{const data=await api('/api/wifi/scan');if(generation!==scanGeneration)return;if(data.scanning){setText('scan-status',tr('Ищем сети…'));if(attempt<15){scanTimer=setTimeout(()=>scanNetworks(generation,attempt+1),1200);return;}throw Error(tr('Поиск занимает слишком много времени. Попробуйте ещё раз.'));}const list=$('scan-list');list.replaceChildren();(data.networks||[]).forEach(n=>{if(!n.ssid)return;const button=document.createElement('button');button.type='button';button.className='scan-item';const label=document.createElement('span'),info=document.createElement('small');label.textContent=n.ssid;info.dataset.strength=String(n.rssi);info.dataset.secure=n.secure?'1':'0';info.textContent=securityLabel(n.secure,n.rssi);button.append(label,info);button.addEventListener('click',()=>{$('wifi-ssid').value=n.ssid;$('wifi-password').focus();});list.append(button);});setText('scan-status',list.children.length?tr('Выберите сеть'):tr('Сети не найдены. Имя можно ввести вручную.'));$('scan-wifi').disabled=false;}catch(e){setText('scan-status',e.message);$('scan-wifi').disabled=false;}}
+$('scan-wifi').addEventListener('click',()=>{clearTimeout(scanTimer);$('scan-wifi').disabled=true;setText('scan-status',tr('Ищем сети…'));scanNetworks(++scanGeneration);});
+$('wifi-form').addEventListener('submit',async e=>{e.preventDefault();const button=$('connect-wifi');button.disabled=true;feedback('wifi-feedback',tr('Передаём настройки…'));try{await post('/api/wifi',{...pendingLanguage(),ssid:$('wifi-ssid').value,password:$('wifi-password').value});$('wifi-password').value='';wifiPending=$('wifi-ssid').value;feedback('wifi-feedback',tr('Настройки приняты. Прибор подключается к домашней сети.'));networkResult(tr('После подключения прибора верните телефон в выбранную домашнюю сеть и откройте ссылку ниже. Если подключение не получилось, останьтесь в сети настройки и проверьте пароль.'),localUrl(current?.network));setTimeout(loadStatus,2000);}catch(err){feedback('wifi-feedback',err.message,true);}finally{button.disabled=false;}});
+// Only the monitor can authenticate the signed image. Browser checks catch common file mix-ups.
+const ota={file:null,busy:false,checking:false,bootId:'',slot:'',until:0,timer:0,message:'',error:false};
+const otaTexts={
+ checking:['Проверяем файл и готовность прибора…','Checking the file and monitor…'],
+ requesting:['Запрашиваем одноразовый код…','Requesting a one-time code…'],
+ sending:['Передаём прошивку. Не отключайте питание и не закрывайте страницу.','Uploading firmware. Keep the monitor powered and this page open.'],
+ verifying:['Файл передан. Прибор проверяет прошивку. Не отключайте питание.','File sent. The monitor is checking the firmware. Keep the power on.'],
+ restarting:['Дожидаемся перезапуска и подтверждения версии. Не отключайте питание.','Waiting for the monitor to restart and confirm the version. Keep the power on.'],
+ complete:['Новая версия запущена. Обновляем страницу…','New version confirmed. Reloading…'],
+ code:['Неверный или просроченный код. Запросите новый.','Incorrect or expired code. Request a new one.'],
+ expired:['Срок действия кода истёк. Запросите новый.','Code expired. Request a new one.'],
+ image:['Файл не подходит. Выберите подписанный nitroid-air-ota.bin для этой модели.','Wrong image. Select the signed nitroid-air-ota.bin for this model.'],
+ signature:['Подпись не прошла проверку. Загрузите файл из доверенного источника.','Signature check failed. Get the file from a trusted source.'],
+ busy:['Прибор занят. Повторите попытку позже.','The monitor is busy. Try again later.'],
+ unavailable:['Обновление недоступно. Проверьте домашний Wi-Fi и поддержку обновлений по сети в этой прошивке.','Update unavailable. Check your home Wi-Fi and whether this firmware supports wireless updates.'],
+ starting:['Запуск прибора ещё не подтверждён. Повторите проверку позже.','Startup is not confirmed yet. Check again later.'],
+ size:['Размер файла не подходит. Выберите пакет обновления для этого прибора.','Incorrect file size. Select the update package for this monitor.'],
+ write:['Прибор не смог записать прошивку. Проверьте питание и файл.','The monitor could not write the firmware. Check the power and file.'],
+ invalid:['Прибор отклонил запрос. Проверьте файл и запросите новый код.','Request rejected. Check the file and request a new code.'],
+ network:['Не удалось связаться с прибором. Проверьте подключение к Wi-Fi.','Could not reach the monitor. Check Wi-Fi.'],
+ uncertain:['Нет подтверждения установки. Дождитесь запуска прибора и проверьте версию перед повторной попыткой.','Installation not confirmed. Wait for startup and check the version before trying again.'],
+ mismatch:['После перезапуска версия отличается от ожидаемой. Проверьте прибор и выбранный файл.','The version after restart differs from the expected one. Check the monitor and selected file.'],
+ rollback:['Прибор запустился с прежнего раздела. Обновление не применено.','The monitor booted from the previous slot. The update was not applied.']
+};
+const otaCode=$('ota-code'),otaUpload=$('ota-install'),otaProgress=$('ota-progress');
+function otaMessage(key,error=false){
+ ota.message=key;ota.error=error;
+ feedback('ota-message',key?otaTexts[key][language==='en'?1:0]:'',error);
+}
+function renderOta(){
+ const active=ota.until>Date.now(),locked=ota.busy||ota.checking;
+ if(active)tickOta();
+ const file=ota.file;
+ $('ota-file').disabled=locked||location.protocol==='file:';
+ setText('ota-file-info',file?file.name+' ('+fmt(file.size,0)+(language==='en'?' bytes)':' байт)'):'');
+ $('ota-actions').hidden=!file||ota.busy;
+ $('ota-request').disabled=locked;
+ setText('ota-request',tr(active?'Запросить новый код':'Показать код на приборе'));
+ $('ota-code-row').hidden=!active;
+ otaCode.disabled=!active;
+ otaUpload.disabled=locked||!active||!/^[0-9]{6}$/.test(otaCode.value);
+ otaProgress.hidden=!ota.busy;
+ otaMessage(ota.message,ota.error);
+}
+function clearOtaCode(){
+ clearInterval(ota.timer);ota.until=0;otaCode.value='';setText('ota-timer','');
+}
+function tickOta(){
+ const seconds=Math.ceil((ota.until-Date.now())/1000);
+ if(seconds<=0){clearOtaCode();otaMessage('expired',true);renderOta();return;}
+ setText('ota-timer',(language==='en'?'Code expires in ':'Код действует ещё ')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'));
+}
+function otaFailure(e,fallback){
+ const key=Object.prototype.hasOwnProperty.call(otaTexts,e.message)?e.message:fallback;
+ if(['image','signature','size'].includes(key))ota.file=null;
+ otaMessage(key,true);
+}
+async function checkOta(){
+ if(!current?.csrf||location.protocol==='file:')throw Error('unavailable');
+ const info=await api('/api/ota',{redirect:'error'});
+ if(info.available!==true)throw Error('unavailable');
+ if(info.ready!==true)throw Error('starting');
+ if(typeof info.bootId!=='string'||!info.bootId||!Number.isInteger(info.maxBytes)||!['ota_0','ota_1'].includes(info.slot))throw Error('invalid');
+ if(ota.file.size>info.maxBytes)throw Error('size');
+ return info;
+}
+$('ota-file').addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file||ota.checking||ota.busy)return;
+ clearOtaCode();e.target.value='';ota.file=file;ota.checking=true;otaMessage('checking');renderOta();
+ try{
+  if(!/\.bin$/i.test(file.name))throw Error('image');
+  if(file.size<=128)throw Error('size');
+  let magic;
+  try{magic=await file.slice(0,8).text();}catch{throw Error('image');}
+  if(magic!=='NITROTA1')throw Error('image');
+  await checkOta();otaMessage('');
+ }catch(err){otaFailure(err,'network');}
+ finally{ota.checking=false;renderOta();}
+});
+const otaHeaders=()=>({'X-Nitroid-OTA':'1','X-CSRF-Token':current.csrf});
+$('ota-request').addEventListener('click',async()=>{
+ if(!ota.file||ota.busy||ota.checking)return;
+ clearOtaCode();ota.checking=true;otaMessage('requesting');renderOta();
+ try{
+  const info=await checkOta();
+  ota.bootId=info.bootId;ota.slot=info.slot;
+  const data=await api('/api/ota/code',{method:'POST',headers:otaHeaders(),redirect:'error'});
+  if(data.ok!==true||!Number.isInteger(data.expires)||data.expires<=0)throw Error('invalid');
+  ota.until=Date.now()+data.expires*1000;otaMessage('');tickOta();ota.timer=setInterval(tickOta,1000);
+ }catch(err){otaFailure(err,'network');}
+ finally{ota.checking=false;renderOta();if(ota.until)otaCode.focus();}
+});
+otaCode.addEventListener('input',()=>{otaUpload.disabled=ota.busy||ota.until<=Date.now()||!/^[0-9]{6}$/.test(otaCode.value);});
+function uploadOta(file,code){
+ return new Promise((resolve,reject)=>{
+  const x=new XMLHttpRequest();
+  x.open('POST','/api/ota');
+  x.timeout=120000;x.responseType='json';
+  const headers={...otaHeaders(),'Content-Type':'application/octet-stream','X-OTA-Code':code,'X-OTA-Size':String(file.size)};
+  for(const [key,value] of Object.entries(headers))x.setRequestHeader(key,value);
+  x.upload.onprogress=e=>{
+   if(!e.lengthComputable||!e.total)return;
+   otaProgress.value=Math.floor(e.loaded*100/e.total);
+   if(e.loaded===e.total)otaMessage('verifying');
+   else feedback('ota-message',otaProgress.value+'%  '+otaTexts.sending[language==='en'?1:0]);
+  };
+  x.onerror=x.onabort=x.ontimeout=()=>reject(Error('uncertain'));
+  x.onload=()=>{
+   const d=x.response;
+   if(x.status>=200&&x.status<300&&d?.ok===true&&typeof d.version==='string'&&d.version)resolve(d.version);
+   else reject(Error(d?.error||'uncertain'));
+  };
+  x.send(file);
+ });
+}
+const otaDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function confirmOta(version){
+ const end=Date.now()+90000;
+ while(Date.now()<end){
+  await otaDelay(2000);
+  let state;
+  try{state=await requestJson('/api/ota',{redirect:'error'},4000);}
+  catch{continue;} // A reboot normally interrupts HTTP. Only GET is retried.
+  if(!state||typeof state.bootId!=='string'||!state.bootId||state.bootId===ota.bootId||state.ready!==true)continue;
+  // A rollback can have a new boot ID and the same version as a reinstall.
+  if(state.slot===ota.slot)throw Error('rollback');
+  if(state.slot!==(ota.slot==='ota_0'?'ota_1':'ota_0'))throw Error('uncertain');
+  if(state.version!==version)throw Error('mismatch');
+  return;
+ }
+ throw Error('uncertain');
+}
+function warnOta(e){e.preventDefault();e.returnValue='';}
+function lockOta(active){
+ ota.busy=active;
+ for(const el of all('.topbar,#panel-settings>:not(#ota-form),#clock-notice,#setup-notice'))el.inert=active;
+ if(active)window.addEventListener('beforeunload',warnOta);else window.removeEventListener('beforeunload',warnOta);
+ renderOta();
+}
+$('ota-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(ota.busy||ota.checking||!ota.file||!ota.until||!current?.csrf)return;
+ if(Date.now()>=ota.until){tickOta();return;}
+ const code=otaCode.value,expires=ota.until;
+ if(!/^[0-9]{6}$/.test(code))return;
+ clearOtaCode();otaProgress.value=0;otaMessage('sending');lockOta(true);
+ $('ota-message').focus();
+ try{
+  // Let any in-flight regular requests finish before handing the connection to OTA.
+  while(pendingRequests)await otaDelay(50);
+  if(Date.now()>=expires)throw Error('expired');
+  const version=await uploadOta(ota.file,code);
+  otaProgress.removeAttribute('value');otaMessage('restarting');
+  await confirmOta(version);
+  otaMessage('complete');window.removeEventListener('beforeunload',warnOta);location.reload();
+ }catch(err){
+  otaFailure(err,'uncertain');lockOta(false);loadStatus();loadOptics();
+ }
+});
+renderOta();
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawCharts,120);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ota.busy){loadStatus();loadOptics();if(!$('panel-settings').hidden)loadMqtt();if(Date.now()-lastHistoryFetch>60000)loadHistory();}});
+setInterval(()=>{if(!document.hidden&&!ota.busy){loadStatus();loadOptics();if(!boardLightLoaded)loadBoardLight();if(!$('panel-settings').hidden)loadMqtt();}},3000);
+setInterval(()=>{if(!document.hidden&&!ota.busy){updateConnection();updateOptics();updateMqttStatus();}},2000);
+updateTrend();loadStatus();loadOptics();loadBoardLight();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+runtime/
+dist/
+.venv/
+__pycache__/
+*.pem
+*.key
+*.crt
+*.log
+.env
+passwords

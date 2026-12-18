@@ -1,0 +1,8 @@
+# Nitroid Air, ESP32-C3 Dual USB, 4 MiB. Migration from a different layout requires USB.
+# Name, Type, SubType, Offset, Size, Flags
+nvs,      data, nvs,      0x9000,   0x5000,
+otadata,  data, ota,      0xe000,   0x2000,
+app0,     app,  ota_0,    0x10000,  0x190000,
+app1,     app,  ota_1,    0x1a0000, 0x190000,
+spiffs,   data, spiffs,   0x330000, 0xc0000,
+coredump, data, coredump, 0x3f0000, 0x10000,

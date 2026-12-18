@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.png binary
+*.stl binary
+*.zip binary
+*.bin binary

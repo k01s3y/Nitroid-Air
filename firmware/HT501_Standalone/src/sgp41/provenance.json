@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/Sensirion/gas-index-algorithm",
+  "commit": "2ef9f13d225e8a0dedd3ff42dd229af4dbb1aae4",
+  "retrieved": "2026-12-08",
+  "modified": false,
+  "files": {
+    "sensirion_gas_index_algorithm.h": {
+      "url": "https://raw.githubusercontent.com/Sensirion/gas-index-algorithm/2ef9f13d225e8a0dedd3ff42dd229af4dbb1aae4/sensirion_gas_index_algorithm/sensirion_gas_index_algorithm.h",
+      "sha256": "2ae1d51cbd56aff3b2a287cf567618ffb9466e86b2fe0dab168cdeb7aea4dd8c"
+    },
+    "sensirion_gas_index_algorithm.c": {
+      "url": "https://raw.githubusercontent.com/Sensirion/gas-index-algorithm/2ef9f13d225e8a0dedd3ff42dd229af4dbb1aae4/sensirion_gas_index_algorithm/sensirion_gas_index_algorithm.c",
+      "sha256": "5e0d13fa57c559cd6c30b9e991337768f8c8301ce45fb54823163154af064a63"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/Sensirion/gas-index-algorithm/2ef9f13d225e8a0dedd3ff42dd229af4dbb1aae4/LICENSE",
+      "sha256": "cc5044a3eb590ce7d4f653dae3c282c5d0865bf846e8d6e70ecaaf61099562d1"
+    }
+  }
+}

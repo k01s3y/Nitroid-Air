@@ -1,0 +1,27 @@
+name: nitroid-air-mqtt
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.23
+    restart: unless-stopped
+    user: "1883:1883"
+    read_only: true
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./runtime/auth:/mosquitto/auth:ro
+      - ./runtime/tls:/mosquitto/tls:ro
+      - ./runtime/data:/mosquitto/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "3m"
+        max-file: "3"
